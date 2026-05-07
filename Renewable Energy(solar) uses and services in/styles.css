@@ -1,0 +1,110 @@
+/* Global Styles */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+    scroll-behavior: smooth;
+}
+
+/* Typography & Colors */
+.text-success {
+    color: #2E7D32 !important; /* Deep Green */
+}
+.bg-success {
+    background-color: #2E7D32 !important;
+}
+.text-warning {
+    color: #FFD54F !important; /* Sun Yellow */
+}
+.bg-warning {
+    background-color: #FFD54F !important;
+}
+
+/* Custom Utilities */
+.divider {
+    height: 4px;
+    width: 60px;
+    border-radius: 2px;
+}
+.text-shadow {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+}
+.hover-text-warning:hover {
+    color: #FFD54F !important;
+    transition: color 0.3s ease;
+}
+.hover-scale {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hover-scale:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2) !important;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(rgba(46, 125, 50, 0.7), rgba(0, 0, 0, 0.6)), 
+                url('https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+    height: 85vh;
+    min-height: 500px;
+    position: relative;
+}
+
+/* Service Cards */
+.service-card {
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    background: #fff;
+}
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+}
+.service-card img {
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+.service-card:hover img {
+    transform: scale(1.05);
+}
+.icon-wrapper {
+    width: 60px;
+    height: 60px;
+    line-height: 60px;
+    border-radius: 50%;
+    margin: -30px auto 15px; /* Pulls icon up over the image border */
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Pricing Cards inside Modal */
+.pricing-card {
+    border: 2px solid transparent;
+    transition: all 0.3s;
+    border-radius: 10px;
+}
+.pricing-card:hover {
+    border-color: #2E7D32;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(46, 125, 50, 0.1);
+}
+.price-tag {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #E65100; /* Warm Orange */
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+    .hero-section {
+        height: 70vh;
+    }
+    .display-3 {
+        font-size: 2.5rem;
+    }
+}

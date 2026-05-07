@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Dashboard</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <!-- NAVBAR SECTION -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+        <div class="container-fluid">
+            <!-- Logo/Brand -->
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="bi bi-bag-check me-2"></i>
+                <span class="brand-name">ShopHub</span>
+            </a>
+
+            <!-- Toggle Button for Mobile -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navigation Items -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">
+                            <i class="bi bi-house me-1"></i> Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#shop">
+                            <i class="bi bi-shop me-1"></i> Shop
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#orders">
+                            <i class="bi bi-receipt me-1"></i> Orders
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#profile">
+                            <i class="bi bi-person me-1"></i> Profile
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Search Box -->
+            <div class="search-container ms-3">
+                <div class="search-wrapper">
+                    <input type="text" id="searchInput" class="search-box form-control" placeholder="Search products..." autocomplete="off">
+                    <i class="bi bi-search search-icon"></i>
+                </div>
+            </div>
+
+            <!-- Cart Icon -->
+            <div class="cart-icon ms-3 position-relative">
+                <a href="#" class="text-white">
+                    <i class="bi bi-cart3"></i>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <div class="container-fluid">
+
+            <!-- HERO SECTION / BANNER -->
+            <section class="hero-banner my-4">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="banner-content">
+                            <h1 class="display-4 fw-bold mb-3">Welcome to ShopHub</h1>
+                            <p class="lead mb-4">Discover amazing products at incredible prices</p>
+                            <button class="btn btn-primary btn-lg me-2">Shop Now</button>
+                            <button class="btn btn-outline-primary btn-lg">View Deals</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CATEGORIES SECTION -->
+            <section class="categories-section my-5">
+                <h2 class="section-title mb-4">
+                    <i class="bi bi-grid-3x3 me-2"></i>Categories
+                </h2>
+                <div class="row g-3">
+                    <div class="col-md-4 col-lg-2">
+                        <div class="category-card">
+                            <div class="category-icon">
+                                <i class="bi bi-laptop"></i>
+                            </div>
+                            <h5 class="mt-3">Electronics</h5>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-lg-2">
+                        <div class="category-card">
+                            <div class="category-icon">
+                                <i class="bi bi-bag"></i>
+                            </div>
+                            <h5 class="mt-3">Fashion</h5>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-lg-2">
+                        <div class="category-card">
+                            <div class="category-icon">
+                                <i class="bi bi-book"></i>
+                            </div>
+                            <h5 class="mt-3">Books</h5>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-lg-2">
+                        <div class="category-card">
+                            <div class="category-icon">
+                                <i class="bi bi-heart"></i>
+                            </div>
+                            <h5 class="mt-3">Beauty</h5>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-lg-2">
+                        <div class="category-card">
+                            <div class="category-icon">
+                                <i class="bi bi-basket"></i>
+                            </div>
+                            <h5 class="mt-3">Grocery</h5>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-lg-2">
+                        <div class="category-card">
+                            <div class="category-icon">
+                                <i class="bi bi-controller"></i>
+                            </div>
+                            <h5 class="mt-3">Gaming</h5>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- OFFERS & DISCOUNTS SECTION -->
+            <section class="offers-section my-5">
+                <h2 class="section-title mb-4">
+                    <i class="bi bi-tag me-2"></i>Special Offers & Discounts
+                </h2>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="offer-card">
+                            <div class="offer-badge">-50%</div>
+                            <h5>Summer Sale</h5>
+                            <p>Get up to 50% off on selected items</p>
+                            <button class="btn btn-sm btn-outline-primary">Learn More</button>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="offer-card">
+                            <div class="offer-badge">-30%</div>
+                            <h5>Flash Deal</h5>
+                            <p>Limited time offer on electronics</p>
+                            <button class="btn btn-sm btn-outline-primary">Learn More</button>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="offer-card">
+                            <div class="offer-badge">FREE</div>
+                            <h5>Free Shipping</h5>
+                            <p>On orders above ₹4,150</p>
+                            <button class="btn btn-sm btn-outline-primary">Learn More</button>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="offer-card">
+                            <div class="offer-badge">BONUS</div>
+                            <h5>Member Points</h5>
+                            <p>Earn 2x points this week</p>
+                            <button class="btn btn-sm btn-outline-primary">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FEATURED PRODUCTS SECTION -->
+            <section class="featured-products my-5" id="shop">
+                <h2 class="section-title mb-4">
+                    <i class="bi bi-star me-2"></i>Featured Products
+                </h2>
+                <div class="row g-4" id="productsContainer">
+                    <!-- Products will be dynamically loaded here -->
+                </div>
+            </section>
+
+            <!-- CART SUMMARY SECTION -->
+            <section class="cart-summary-section my-5">
+                <h2 class="section-title mb-4">
+                    <i class="bi bi-cart me-2"></i>Cart Summary
+                </h2>
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="card shadow-sm">
+                            <div class="card-body">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Product</th>
+                                            <th>Quantity</th>
+                                            <th>Price</th>
+                                            <th>Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="cartTable">
+                                        <tr>
+                                            <td colspan="4" class="text-center text-muted">Cart is empty</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="card shadow-sm border-primary">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">
+                                    <i class="bi bi-calculator me-2"></i>Order Summary
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between mb-3">
+                                    <span>Subtotal:</span>
+                                    <strong>₹<span id="subtotal">0</span></strong>
+                                </div>
+                                <div class="d-flex justify-content-between mb-3">
+                                    <span>Shipping:</span>
+                                    <strong>₹<span id="shipping">0.00</span></strong>
+                                </div>
+                                <div class="d-flex justify-content-between mb-3">
+                                    <span>Tax (10%):</span>
+                                    <strong>₹<span id="tax">0.00</span></strong>
+                                </div>
+                                <hr>
+                                <div class="d-flex justify-content-between mb-3">
+                                    <span class="fw-bold">Total:</span>
+                                    <strong class="fs-5 text-primary">₹<span id="total">0.00</span></strong>
+                                </div>
+                                <button class="btn btn-primary w-100 mb-2">
+                                    <i class="bi bi-credit-card me-2"></i>Proceed to Checkout
+                                </button>
+                                <button class="btn btn-outline-primary w-100">
+                                    <i class="bi bi-bag me-2"></i>Continue Shopping
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RECENT ORDERS SECTION -->
+            <section class="recent-orders my-5" id="orders">
+                <h2 class="section-title mb-4">
+                    <i class="bi bi-clock-history me-2"></i>Recent Orders
+                </h2>
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Date</th>
+                                <th>Products</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>#ORD001</strong></td>
+                                <td>2024-05-01</td>
+                                <td>Wireless Headphones</td>
+                                <td>₹6,640</td>
+                                <td><span class="badge bg-success">Delivered</span></td>
+                                <td><button class="btn btn-sm btn-info">View</button></td>
+                            </tr>
+                            <tr>
+                                <td><strong>#ORD002</strong></td>
+                                <td>2024-04-28</td>
+                                <td>Gaming Mouse</td>
+                                <td>₹4,150</td>
+                                <td><span class="badge bg-success">Delivered</span></td>
+                                <td><button class="btn btn-sm btn-info">View</button></td>
+                            </tr>
+                            <tr>
+                                <td><strong>#ORD003</strong></td>
+                                <td>2024-04-25</td>
+                                <td>USB-C Cable (3x)</td>
+                                <td>₹3,240</td>
+                                <td><span class="badge bg-warning">In Transit</span></td>
+                                <td><button class="btn btn-sm btn-info">View</button></td>
+                            </tr>
+                            <tr>
+                                <td><strong>#ORD004</strong></td>
+                                <td>2024-04-20</td>
+                                <td>Running Shoes</td>
+                                <td>₹7,470</td>
+                                <td><span class="badge bg-success">Delivered</span></td>
+                                <td><button class="btn btn-sm btn-info">View</button></td>
+                            </tr>
+                            <tr>
+                                <td><strong>#ORD005</strong></td>
+                                <td>2024-04-15</td>
+                                <td>Laptop Stand, USB Hub</td>
+                                <td>₹9,960</td>
+                                <td><span class="badge bg-success">Delivered</span></td>
+                                <td><button class="btn btn-sm btn-info">View</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- USER PROFILE SECTION -->
+            <section class="user-profile my-5" id="profile">
+                <h2 class="section-title mb-4">
+                    <i class="bi bi-person-circle me-2"></i>User Profile
+                </h2>
+                <div class="row">
+                    <div class="col-lg-4">
+                        <div class="card shadow-sm">
+                            <div class="card-body text-center">
+                                <div class="profile-avatar mb-3">
+                                    <i class="bi bi-person-circle"></i>
+                                </div>
+                                <h4 class="card-title">Narsale Shreyas</h4>
+                                <p class="text-muted">Premium Member</p>
+                                <div class="profile-stats">
+                                    <div class="stat">
+                                        <h5>25</h5>
+                                        <p>Orders</p>
+                                    </div>
+                                    <div class="stat">
+                                        <h5>₹2,03,350</h5>
+                                        <p>Spent</p>
+                                    </div>
+                                    <div class="stat">
+                                        <h5>5.0</h5>
+                                        <p>Rating</p>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary w-100 mt-3">Edit Profile</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-8">
+                        <div class="card shadow-sm">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">
+                                    <i class="bi bi-info-circle me-2"></i>Account Information
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-bold">Email</label>
+                                        <input type="email" class="form-control" value="shree@gmail.com" readonly>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-bold">Phone</label>
+                                        <input type="tel" class="form-control" value="+91 9190909090" readonly>
+                                    </div>
+                                </div>
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-bold">Address</label>
+                                        <input type="text" class="form-control" value="Bibwewadi, Pune, 411037" readonly>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-bold">Member Since</label>
+                                        <input type="text" class="form-control" value="January 15, 2022" readonly>
+                                    </div>
+                                </div>
+                                <h5 class="mt-4 mb-3">Preferences</h5>
+                                <div class="form-check form-switch mb-2">
+                                    <input class="form-check-input" type="checkbox" checked>
+                                    <label class="form-check-label">Email Notifications</label>
+                                </div>
+                                <div class="form-check form-switch mb-2">
+                                    <input class="form-check-input" type="checkbox" checked>
+                                    <label class="form-check-label">Order Updates</label>
+                                </div>
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox">
+                                    <label class="form-check-label">Promotional Emails</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-dark text-white mt-5 py-4">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5><i class="bi bi-bag-check me-2"></i>ShopHub</h5>
+                    <p class="text-muted">Your trusted online shopping destination for quality products and amazing deals.</p>
+                </div>
+                <div class="col-md-2 mb-3">
+                    <h6>Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-muted text-decoration-none">Home</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none">Shop</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2 mb-3">
+                    <h6>Customer Service</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-muted text-decoration-none">Help Center</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none">Contact Us</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h6>Follow Us</h6>
+                    <div class="social-icons">
+                        <a href="#" class="text-white me-3"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-white me-3"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="text-white me-3"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-secondary">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="mb-0 text-muted">&copy; 2024 ShopHub. All rights reserved. | <a href="#" class="text-muted text-decoration-none">Privacy Policy</a> | <a href="#" class="text-muted text-decoration-none">Terms of Service</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

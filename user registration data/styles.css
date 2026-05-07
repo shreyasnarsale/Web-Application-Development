@@ -1,0 +1,26 @@
+:root{
+  --primary:#0d6efd;
+  --muted:#6c757d;
+  --card-bg: #ffffff;
+  --accent: #6f42c1;
+}
+body{background: linear-gradient(135deg,#f8f9fa 0%, #e9ecef 100%);font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;}
+.registration-card{max-width:900px;margin-top:20px;border-radius:12px;}
+.card-title{color:var(--accent)}
+label.form-label{font-weight:600}
+button.btn-primary{background:linear-gradient(90deg,var(--primary),#6610f2);border:none}
+button.btn-primary:hover{filter:brightness(.95)}
+
+/* Responsive tweaks */
+@media (max-width:576px){
+  .registration-card{margin:0 1rem}
+}
+
+/* Table styling */
+table#usersTable thead{background:linear-gradient(90deg,#343a40, #212529);color:#fff}
+table#usersTable tbody tr:hover{background:rgba(13,110,253,0.05)}
+
+.btn-outline-primary{border-radius:6px}
+
+/* small helpers */
+.text-muted-small{color:var(--muted);font-size:.9rem}

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyBooker | Air Flight Booking Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-glass sticky-top">
+    <div class="container-fluid px-3 px-lg-4">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
+        <span class="brand-mark"><i class="bi bi-airplane-fill"></i></span>
+        SkyBooker
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarContent">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2">
+          <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#flights">Flights</a></li>
+          <li class="nav-item"><a class="nav-link" href="#bookings">Bookings</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#profileModal">Profile</a></li>
+          <li class="nav-item"><a class="nav-link" href="#logout">Logout</a></li>
+        </ul>
+        <form class="d-flex align-items-center gap-2 nav-search" role="search" onsubmit="return false;">
+          <div class="input-group input-group-sm">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <input id="navbarSearch" class="form-control" type="search" placeholder="Search flights, airlines, cities" aria-label="Search">
+          </div>
+          <button class="btn btn-warning btn-sm px-3" id="searchBtn" type="button">Search</button>
+          <button type="button" class="btn btn-outline-light btn-sm rounded-circle profile-icon" data-bs-toggle="modal" data-bs-target="#profileModal" aria-label="Open profile">
+            <i class="bi bi-person-circle"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <header id="home" class="hero-section">
+    <div class="container py-4 py-lg-5">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <span class="hero-pill mb-3 d-inline-flex align-items-center gap-2"><i class="bi bi-geo-alt-fill"></i> Smart flight booking dashboard</span>
+          <h1 class="display-5 fw-bold text-white mb-3">Plan, compare, and book your next trip in one responsive dashboard.</h1>
+          <p class="lead text-white-50 mb-4">A modern Air Flight Booking System designed for quick search, clear booking summaries, travel offers, and upcoming trip tracking.</p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#flights" class="btn btn-warning btn-lg px-4">Explore Flights</a>
+            <a href="#bookings" class="btn btn-outline-light btn-lg px-4">View Booking Summary</a>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="hero-card glass-card p-4">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <div>
+                <p class="text-uppercase text-white-50 small mb-1">Today’s Status</p>
+                <h2 class="h4 text-white mb-0">Travel Snapshot</h2>
+              </div>
+              <i class="bi bi-graph-up-arrow fs-3 text-warning"></i>
+            </div>
+            <div class="row g-3">
+              <div class="col-6"><div class="stat-box"><h3>06</h3><p>Flights listed</p></div></div>
+              <div class="col-6"><div class="stat-box"><h3>03</h3><p>Deals active</p></div></div>
+              <div class="col-6"><div class="stat-box"><h3>12K</h3><p>Users served</p></div></div>
+              <div class="col-6"><div class="stat-box"><h3>98%</h3><p>On-time rate</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container-fluid px-3 px-lg-4 pb-5">
+    <section class="panel-section mt-n4 mb-4">
+      <div class="glass-card p-4 shadow-lg">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+          <div>
+            <p class="section-label mb-1">Flight Search Panel</p>
+            <h2 class="h4 mb-0 text-white">Find your route</h2>
+          </div>
+          <span class="badge rounded-pill bg-warning text-dark px-3 py-2">Responsive Bootstrap Grid</span>
+        </div>
+        <div class="row g-3 align-items-end">
+          <div class="col-12 col-md-3">
+            <label class="form-label text-white-50">From</label>
+            <input type="text" id="fromInput" class="form-control form-control-lg search-field" placeholder="New York">
+          </div>
+          <div class="col-12 col-md-3">
+            <label class="form-label text-white-50">To</label>
+            <input type="text" id="toInput" class="form-control form-control-lg search-field" placeholder="London">
+          </div>
+          <div class="col-12 col-md-2">
+            <label class="form-label text-white-50">Date</label>
+            <input type="date" id="dateInput" class="form-control form-control-lg search-field" aria-label="Travel date" title="Travel date">
+          </div>
+          <div class="col-12 col-md-2">
+            <label class="form-label text-white-50">Passengers</label>
+            <select id="passengerInput" class="form-select form-select-lg search-field" aria-label="Passengers" title="Passengers">
+              <option>1 Passenger</option>
+              <option>2 Passengers</option>
+              <option>3 Passengers</option>
+              <option>4+ Passengers</option>
+            </select>
+          </div>
+          <div class="col-12 col-md-2 d-grid">
+            <button class="btn btn-warning btn-lg fw-semibold" id="panelSearchBtn" type="button"><i class="bi bi-funnel-fill me-2"></i>Search</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="flights" class="mb-4">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <div>
+          <p class="section-label mb-1">Available Flights</p>
+          <h2 class="h3 text-white mb-0">Choose the best match</h2>
+        </div>
+        <button class="btn btn-outline-light btn-sm" id="resetBtn" type="button">Reset Filters</button>
+      </div>
+      <div class="row g-4 align-items-start dashboard-layout">
+        <div class="col-lg-8 dashboard-main">
+          <div class="glass-card p-3 p-md-4 h-100">
+            <div class="table-responsive">
+              <table class="table table-dark table-hover align-middle flight-table mb-0">
+                <thead>
+                  <tr>
+                    <th>Airline</th>
+                    <th>Route</th>
+                    <th>Time</th>
+                    <th>Duration</th>
+                    <th>Price</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="flightTableBody">
+                  <tr data-flight='{"airline":"SkyJet Airlines","from":"New York","to":"London","time":"06:30 AM","duration":"7h 20m","price":"₹420","date":"2026-05-18"}'>
+                    <td><div class="airline-cell"><i class="bi bi-airplane-engines"></i> SkyJet</div></td>
+                    <td>New York → London</td>
+                    <td>06:30 AM</td>
+                    <td>7h 20m</td>
+                    <td class="price">₹420</td>
+                    <td><button class="btn btn-sm btn-warning book-btn">Book Now</button></td>
+                  </tr>
+                  <tr data-flight='{"airline":"AeroLink","from":"Dubai","to":"Singapore","time":"09:15 AM","duration":"7h 50m","price":"₹530","date":"2026-05-20"}'>
+                    <td><div class="airline-cell"><i class="bi bi-airplane-engines-fill"></i> AeroLink</div></td>
+                    <td>Dubai → Singapore</td>
+                    <td>09:15 AM</td>
+                    <td>7h 50m</td>
+                    <td class="price">₹530</td>
+                    <td><button class="btn btn-sm btn-warning book-btn">Book Now</button></td>
+                  </tr>
+                  <tr data-flight='{"airline":"BlueWings","from":"Delhi","to":"Paris","time":"11:45 AM","duration":"9h 10m","price":"₹610","date":"2026-05-22"}'>
+                    <td><div class="airline-cell"><i class="bi bi-airplane"></i> BlueWings</div></td>
+                    <td>Delhi → Paris</td>
+                    <td>11:45 AM</td>
+                    <td>9h 10m</td>
+                    <td class="price">₹610</td>
+                    <td><button class="btn btn-sm btn-warning book-btn">Book Now</button></td>
+                  </tr>
+                  <tr data-flight='{"airline":"OrbitAir","from":"Toronto","to":"Tokyo","time":"01:10 PM","duration":"13h 40m","price":"₹890","date":"2026-05-24"}'>
+                    <td><div class="airline-cell"><i class="bi bi-airplane-fill"></i> OrbitAir</div></td>
+                    <td>Toronto → Tokyo</td>
+                    <td>01:10 PM</td>
+                    <td>13h 40m</td>
+                    <td class="price">₹890</td>
+                    <td><button class="btn btn-sm btn-warning book-btn">Book Now</button></td>
+                  </tr>
+                  <tr data-flight='{"airline":"JetNova","from":"Sydney","to":"Auckland","time":"04:00 PM","duration":"3h 05m","price":"₹240","date":"2026-05-26"}'>
+                    <td><div class="airline-cell"><i class="bi bi-cloud-arrow-up-fill"></i> JetNova</div></td>
+                    <td>Sydney → Auckland</td>
+                    <td>04:00 PM</td>
+                    <td>3h 05m</td>
+                    <td class="price">₹240</td>
+                    <td><button class="btn btn-sm btn-warning book-btn">Book Now</button></td>
+                  </tr>
+                  <tr data-flight='{"airline":"VistaAir","from":"Mumbai","to":"Singapore","time":"08:25 PM","duration":"5h 35m","price":"₹380","date":"2026-05-28"}'>
+                    <td><div class="airline-cell"><i class="bi bi-globe2"></i> VistaAir</div></td>
+                    <td>Mumbai → Singapore</td>
+                    <td>08:25 PM</td>
+                    <td>5h 35m</td>
+                    <td class="price">₹380</td>
+                    <td><button class="btn btn-sm btn-warning book-btn">Book Now</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div id="noResults" class="text-center text-white-50 py-4 d-none">
+              <i class="bi bi-search-heart display-6 d-block mb-2"></i>
+              No flights matched your search.
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 dashboard-sidebar" id="bookings">
+          <div class="glass-card p-4 h-100 mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div>
+                <p class="section-label mb-1">Booking Summary</p>
+                <h2 class="h4 text-white mb-0">Selected flight</h2>
+              </div>
+              <i class="bi bi-ticket-perforated fs-3 text-warning"></i>
+            </div>
+            <div id="bookingSummary" class="booking-summary">
+              <p class="text-white-50 mb-2">No flight selected yet.</p>
+              <p class="text-white-50 small mb-0">Click a <strong>Book Now</strong> button to view flight details here.</p>
+            </div>
+          </div>
+
+          <div class="glass-card p-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div>
+                <p class="section-label mb-1">Offers / Deals</p>
+                <h2 class="h4 text-white mb-0">Travel savings</h2>
+              </div>
+              <i class="bi bi-tag-fill fs-3 text-warning"></i>
+            </div>
+            <div class="deal-card mb-3">
+              <h3 class="h6 mb-1">Weekend Escape</h3>
+              <p class="mb-0 text-white-50">Save up to 20% on short-haul flights this week.</p>
+            </div>
+            <div class="deal-card mb-3">
+              <h3 class="h6 mb-1">Student Fare</h3>
+              <p class="mb-0 text-white-50">Special discount available on selected international routes.</p>
+            </div>
+            <div class="deal-card">
+              <h3 class="h6 mb-1">Early Bird Offer</h3>
+              <p class="mb-0 text-white-50">Book at least 30 days early and get bonus miles.</p>
+            </div>
+          </div>
+
+          <div class="glass-card p-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div>
+                <p class="section-label mb-1">Upcoming Trips</p>
+                <h2 class="h4 text-white mb-0">Travel schedule</h2>
+              </div>
+              <i class="bi bi-calendar2-week fs-3 text-warning"></i>
+            </div>
+            <ul class="upcoming-list list-unstyled mb-0">
+              <li><span>18 May</span><strong>New York → London</strong><small>SkyJet Airlines</small></li>
+              <li><span>22 May</span><strong>Delhi → Paris</strong><small>BlueWings</small></li>
+              <li><span>28 May</span><strong>Mumbai → Singapore</strong><small>VistaAir</small></li>
+            </ul>
+          </div>
+
+          <div class="glass-card p-4">
+            <p class="section-label mb-1">Profile Access</p>
+            <h2 class="h4 text-white mb-2">Open user details</h2>
+            <p class="text-white-50 mb-3">Click the profile icon in the navbar to view account information in a popup.</p>
+            <button type="button" class="btn btn-warning w-100" data-bs-toggle="modal" data-bs-target="#profileModal">
+              View Profile
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container-fluid px-3 px-lg-4 pb-4 text-center text-white-50">
+    <small>SkyBooker Dashboard for Air Flight Booking System</small>
+  </footer>
+
+  <div class="modal fade" id="profileModal" tabindex="-1" aria-labelledby="profileModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content profile-modal">
+        <div class="modal-header border-0">
+          <h5 class="modal-title text-white" id="profileModalLabel">User Profile</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body pt-0">
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <div class="avatar-circle"><i class="bi bi-person-fill"></i></div>
+            <div>
+              <p class="section-label mb-1">Logged in user</p>
+              <h2 class="h4 text-white mb-0">Aarav Sharma</h2>
+              <p class="text-white-50 mb-0">Premium Traveler</p>
+            </div>
+          </div>
+          <div class="profile-stats mb-4">
+            <div><span>12</span><small>Bookings</small></div>
+            <div><span>4.8</span><small>Rating</small></div>
+            <div><span>Gold</span><small>Status</small></div>
+          </div>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="deal-card h-100">
+                <h3 class="h6 mb-2">Contact</h3>
+                <p class="mb-1 text-white-50">Email: aarav.sharma@example.com</p>
+                <p class="mb-0 text-white-50">Phone: +91 98765 43210</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="deal-card h-100">
+                <h3 class="h6 mb-2">Travel Preferences</h3>
+                <p class="mb-1 text-white-50">Seat: Window</p>
+                <p class="mb-0 text-white-50">Meal: Vegetarian</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

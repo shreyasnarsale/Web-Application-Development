@@ -1,0 +1,66 @@
+:root{
+  --primary: #0d6efd; /* Bootstrap primary */
+  --accent: #0dc5a3; /* calming teal */
+  --bg: #f7fbfc;
+  --card: #ffffff;
+  --muted: #6c757d;
+  --radius: 10px;
+  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Page background */
+body{
+  background: linear-gradient(180deg, var(--bg), #eef7f6);
+  color: #222;
+}
+
+.hero{
+  background: linear-gradient(90deg, rgba(13,110,253,0.9), rgba(13,197,163,0.85));
+  border-bottom-left-radius: 18px;
+  border-bottom-right-radius: 18px;
+}
+.hero .hero-icon{
+  font-size: 8rem;
+  opacity: 0.95;
+  color: rgba(255,255,255,0.9);
+}
+
+.card{
+  border-radius: var(--radius);
+}
+
+/* Form styling */
+.form-control:focus{
+  box-shadow: 0 0 0 0.15rem rgba(13,110,253,0.15);
+  border-color: var(--primary);
+}
+
+.btn-primary{
+  background: linear-gradient(180deg,var(--primary), #0b5ed7);
+  border: none;
+}
+
+.btn-primary:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(13,110,253,0.12);
+}
+
+/* Patient count display */
+#patientCount{
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+/* Alert placeholder spacing */
+#alertPlaceholder .alert{ margin-bottom: 1rem; }
+
+/* Footer */
+footer{ color: var(--muted); }
+
+/* Responsive tweaks */
+@media (max-width: 767px){
+  .hero{padding: 3rem 1rem}
+  .hero .display-5{font-size: 1.7rem}
+}
+
+/* Hover effects for cards */
+.card:hover{ transform: translateY(-3px); transition: transform 0.18s ease; }

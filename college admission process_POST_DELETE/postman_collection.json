@@ -1,0 +1,29 @@
+{
+  "info": {
+    "name": "College Admission API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Student",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Shreyas\",\n  \"email\": \"shreyas@example.com\",\n  \"mobile\": \"9876543210\",\n  \"course\": \"IT\",\n  \"address\": \"Pune\",\n  \"percentage\": 85\n}"
+        },
+        "url": { "raw": "http://localhost:5000/students", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["students"] }
+      }
+    },
+    {
+      "name": "Delete Student",
+      "request": {
+        "method": "DELETE",
+        "url": { "raw": "http://localhost:5000/students/:id", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["students", ":id"] }
+      }
+    }
+  ]
+}

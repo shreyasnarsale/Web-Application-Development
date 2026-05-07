@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minimalist Company Dashboard</title>
+  
+  <!-- Bootstrap CSS for grid only -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap-grid.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+  <div class="dashboard-container">
+    
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <a href="#" class="sidebar-brand">
+        <i class="bi bi-hexagon-fill"></i>
+        Acme Corp
+      </a>
+      
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link active"><i class="bi bi-grid-1x2"></i> Dashboard</a></li>
+        <li><a href="employees.html" class="nav-link"><i class="bi bi-people"></i> Employees</a></li>
+        <li><a href="projects.html" class="nav-link"><i class="bi bi-folder2-open"></i> Projects</a></li>
+        <li><a href="reports.html" class="nav-link"><i class="bi bi-bar-chart"></i> Reports</a></li>
+        <li style="margin-top: 2rem;">
+          <a href="settings.html" class="nav-link"><i class="bi bi-gear"></i> Settings</a>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      
+      <!-- HEADER -->
+      <header class="header">
+        <button class="mobile-toggle" id="mobileToggle">
+          <i class="bi bi-list"></i>
+        </button>
+        
+        <div class="search-bar">
+          <i class="bi bi-search" style="color: var(--text-muted);"></i>
+          <input type="text" id="searchInput" placeholder="Search projects or employees...">
+        </div>
+        
+        <div class="header-actions">
+          <button class="btn btn-primary d-none d-sm-inline-flex" id="addTaskBtn">
+            <i class="bi bi-plus-lg"></i> New Task
+          </button>
+          
+          <button class="icon-btn" title="Notifications">
+            <i class="bi bi-bell"></i>
+            <span class="notification-badge"></span>
+          </button>
+          
+          <img src="https://ui-avatars.com/api/?name=Jane+Doe&background=e0e7ff&color=4f46e5" alt="Profile" class="profile-avatar">
+        </div>
+      </header>
+
+      <!-- DASHBOARD CONTENT -->
+      <div class="content-padding">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+          <h1 class="page-title mb-0">Overview</h1>
+          <span class="text-muted" style="font-size: 0.875rem;">Last updated: Today, 10:45 AM</span>
+        </div>
+
+        <!-- KPI CARDS -->
+        <div class="kpi-grid">
+          <!-- KPI 1 -->
+          <div class="card" data-search="Revenue">
+            <div class="kpi-header">
+              <h3 class="kpi-title">Total Revenue</h3>
+              <div class="kpi-icon"><i class="bi bi-currency-rupee"></i></div>
+            </div>
+            <p class="kpi-value">₹1.5 Cr</p>
+            <div class="kpi-trend trend-up">
+              <i class="bi bi-arrow-up-right"></i> +12.5% from last month
+            </div>
+          </div>
+          
+          <!-- KPI 2 -->
+          <div class="card" data-search="Projects">
+            <div class="kpi-header">
+              <h3 class="kpi-title">Active Projects</h3>
+              <div class="kpi-icon" style="background-color: #fef3c7; color: #d97706;"><i class="bi bi-briefcase"></i></div>
+            </div>
+            <p class="kpi-value">24</p>
+            <div class="kpi-trend trend-up">
+              <i class="bi bi-arrow-up-right"></i> +3 this week
+            </div>
+          </div>
+
+          <!-- KPI 3 -->
+          <div class="card" data-search="Employees">
+            <div class="kpi-header">
+              <h3 class="kpi-title">Total Employees</h3>
+              <div class="kpi-icon" style="background-color: #d1fae5; color: #059669;"><i class="bi bi-people"></i></div>
+            </div>
+            <p class="kpi-value">142</p>
+            <div class="kpi-trend trend-up">
+              <i class="bi bi-arrow-up-right"></i> +5 new hires
+            </div>
+          </div>
+
+          <!-- KPI 4 -->
+          <div class="card" data-search="Expenses">
+            <div class="kpi-header">
+              <h3 class="kpi-title">Monthly Expenses</h3>
+              <div class="kpi-icon" style="background-color: #fee2e2; color: #dc2626;"><i class="bi bi-wallet2"></i></div>
+            </div>
+            <p class="kpi-value">₹45.2 Lakhs</p>
+            <div class="kpi-trend trend-down">
+              <i class="bi bi-arrow-down-right"></i> -2.4% vs last month
+            </div>
+          </div>
+        </div>
+
+        <!-- MAIN GRID (CHART AND RECENT) -->
+        <div class="main-grid">
+          
+          <!-- ACTIVE PROJECTS TABLE -->
+          <div class="card">
+            <h2 class="section-title">Active Projects</h2>
+            <div class="data-table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Project Name</th>
+                    <th>Client</th>
+                    <th>Budget</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="projectsTable">
+                  <tr data-search="Website Redesign TechFlow">
+                    <td><strong>Website Redesign</strong></td>
+                    <td>TechFlow Inc.</td>
+                    <td>₹8,50,000</td>
+                    <td><span class="badge badge-primary">In Progress</span></td>
+                  </tr>
+                  <tr data-search="Mobile App Dev Globex">
+                    <td><strong>Mobile App Dev</strong></td>
+                    <td>Globex Corp</td>
+                    <td>₹15,00,000</td>
+                    <td><span class="badge badge-warning">Review</span></td>
+                  </tr>
+                  <tr data-search="Marketing Campaign Acme">
+                    <td><strong>Marketing Campaign</strong></td>
+                    <td>Internal</td>
+                    <td>₹2,00,000</td>
+                    <td><span class="badge badge-success">Completed</span></td>
+                  </tr>
+                  <tr data-search="Cloud Migration Initech">
+                    <td><strong>Cloud Migration</strong></td>
+                    <td>Initech</td>
+                    <td>₹12,40,000</td>
+                    <td><span class="badge badge-primary">In Progress</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- RECENT ACTIVITIES & MEETINGS -->
+          <div class="card">
+            <h2 class="section-title">Recent Activities</h2>
+            <ul class="activity-list" id="activitiesList">
+              <li class="activity-item" data-search="Invoice paid TechFlow">
+                <div class="activity-icon" style="background-color: #d1fae5; color: #059669;">
+                  <i class="bi bi-check-lg"></i>
+                </div>
+                <div class="activity-content">
+                  <p>Invoice paid by TechFlow</p>
+                  <small>Received ₹4,25,000 • 2 hours ago</small>
+                </div>
+              </li>
+              <li class="activity-item" data-search="New employee onboarded Sarah">
+                <div class="activity-icon" style="background-color: #e0e7ff; color: #3730a3;">
+                  <i class="bi bi-person-plus"></i>
+                </div>
+                <div class="activity-content">
+                  <p>New employee onboarded</p>
+                  <small>Sarah Jenkins (Design) • 5 hours ago</small>
+                </div>
+              </li>
+              <li class="activity-item" data-search="Meeting Client Globex">
+                <div class="activity-icon" style="background-color: #fef3c7; color: #d97706;">
+                  <i class="bi bi-calendar-event"></i>
+                </div>
+                <div class="activity-content">
+                  <p>Client Presentation</p>
+                  <small>Globex Corp • Tomorrow, 10:00 AM</small>
+                </div>
+              </li>
+            </ul>
+          </div>
+          
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../script.js"></script>
+</body>
+</html>

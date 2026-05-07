@@ -1,0 +1,145 @@
+/* 
+   CityRide Car Rentals - Custom Styles 
+   Theme: Modern Automotive (Black, Grey, Blue)
+*/
+
+:root {
+    --primary-blue: #0d6efd;
+    --primary-blue-dark: #0a58ca;
+    --dark-bg: #121212;
+    --grey-bg: #f8f9fa;
+    --text-dark: #212529;
+    --transition-speed: 0.3s;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    scroll-behavior: smooth;
+    color: var(--text-dark);
+}
+
+/* Navbar */
+.navbar {
+    background-color: rgba(18, 18, 18, 0.95) !important;
+    backdrop-filter: blur(10px);
+}
+
+.navbar-nav .nav-link {
+    color: rgba(255, 255, 255, 0.8) !important;
+    transition: color var(--transition-speed);
+    position: relative;
+}
+
+.navbar-nav .nav-link:hover, 
+.navbar-nav .nav-link.active {
+    color: #fff !important;
+}
+
+.navbar-nav .nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 50%;
+    background-color: var(--primary-blue);
+    transition: all var(--transition-speed);
+    transform: translateX(-50%);
+}
+
+.navbar-nav .nav-link:hover::after,
+.navbar-nav .nav-link.active::after {
+    width: 100%;
+}
+
+/* Hero Section */
+.hero-section {
+    height: 100vh;
+    min-height: 600px;
+    background: url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover;
+    position: relative;
+}
+
+/* Animations */
+.animate-fade-in-up {
+    animation: fadeInUp 1s ease-out forwards;
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.delay-1 { animation-delay: 0.3s; }
+.delay-2 { animation-delay: 0.6s; }
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Car Cards */
+.car-card {
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.car-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+}
+
+.img-wrapper {
+    overflow: hidden;
+    position: relative;
+    height: 200px;
+}
+
+.img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.car-card:hover .img-wrapper img {
+    transform: scale(1.1); /* Hover Zoom */
+}
+
+/* Offers Section */
+.offers-section {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+}
+
+.interactive-btn {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.interactive-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(13, 110, 253, 0.4) !important;
+}
+
+/* Footer */
+.hover-primary {
+    transition: color 0.2s;
+}
+.hover-primary:hover {
+    color: var(--primary-blue) !important;
+}
+.hover-white {
+    transition: color 0.2s;
+}
+.hover-white:hover {
+    color: #fff !important;
+}
+
+/* Responsive Tweaks */
+@media (max-width: 768px) {
+    .hero-section {
+        height: auto;
+        padding: 150px 0 100px;
+    }
+    .display-3 {
+        font-size: 2.5rem;
+    }
+}

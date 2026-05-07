@@ -1,0 +1,60 @@
+========================================
+DOCKER CONTAINER ENVIRONMENT (CMD STEPS)
+========================================
+
+cd Desktop
+mkdir Docker
+cd Docker
+
+----------------------------------------
+CREATE DOCKERFILE
+----------------------------------------
+
+echo FROM ubuntu:latest > Dockerfile
+echo RUN apt-get update >> Dockerfile
+echo RUN apt-get install -y python3 >> Dockerfile
+echo CMD ["echo", "Docker Running Successfully"] >> Dockerfile
+
+----------------------------------------
+CHECK FILE
+----------------------------------------
+
+dir
+
+----------------------------------------
+BUILD DOCKER IMAGE
+----------------------------------------
+
+docker build -t mydockerimage .
+
+----------------------------------------
+CHECK IMAGE
+----------------------------------------
+
+docker images
+
+----------------------------------------
+RUN CONTAINER
+----------------------------------------
+
+docker run mydockerimage
+
+----------------------------------------
+EXPECTED OUTPUT
+----------------------------------------
+
+Docker Running Successfully
+
+----------------------------------------
+EXTRA COMMANDS (OPTIONAL)
+----------------------------------------
+
+docker ps
+docker ps -a
+docker stop <container_id>
+docker rm <container_id>
+docker rmi mydockerimage
+
+========================================
+END
+========================================

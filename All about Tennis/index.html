@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tennis World Hub</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Responsive Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top custom-navbar">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">🎾 Tennis World Hub</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#players">Players</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#rules">Rules</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#schedule">Schedule</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header / Hero Section -->
+    <header id="home" class="hero-section text-center text-white d-flex align-items-center justify-content-center">
+        <div class="container hero-content">
+            <h1 class="display-3 fw-bold mb-3">Welcome to Tennis World Hub</h1>
+            <p class="lead mb-4">Discover the legends, learn the rules, and follow the grand slams.</p>
+            <a href="#players" class="btn btn-warning btn-lg fw-bold rounded-pill shadow">Explore Players</a>
+        </div>
+    </header>
+
+    <!-- Players Showcase Section -->
+    <section id="players" class="py-5 bg-light">
+        <div class="container py-4">
+            <h2 class="text-center fw-bold mb-5 section-title">Tennis Legends</h2>
+            <div class="row g-4">
+                <!-- Player 1 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card player-card h-100 shadow-sm border-0">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Paes_US16_%2811%29_%2829569576630%29.jpg/960px-Paes_US16_%2811%29_%2829569576630%29.jpg" class="card-img-top" style="object-position: top;" alt="Leander Paes">
+                        <div class="card-body text-center d-flex flex-column">
+                            <h5 class="card-title fw-bold">Leander Paes</h5>
+                            <p class="card-text text-muted">India</p>
+                            <button class="btn btn-outline-success rounded-pill w-100 mt-auto" onclick="showAchievements('Leander Paes', '8 Doubles Grand Slam Titles\n10 Mixed Doubles Grand Slam Titles\nOlympic Bronze Medalist (1996)')">View Achievements</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Player 2 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card player-card h-100 shadow-sm border-0">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/2/22/Sania_Mirza_in_Tennis_Premier_League_2021.jpg" class="card-img-top" style="object-position: top;" alt="Sania Mirza">
+                        <div class="card-body text-center d-flex flex-column">
+                            <h5 class="card-title fw-bold">Sania Mirza</h5>
+                            <p class="card-text text-muted">India</p>
+                            <button class="btn btn-outline-success rounded-pill w-100 mt-auto" onclick="showAchievements('Sania Mirza', '6 Grand Slam Titles (3 Doubles, 3 Mixed)\nFormer World No. 1 in Doubles\nFirst Indian woman to win a WTA title')">View Achievements</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Player 3 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card player-card h-100 shadow-sm border-0">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Bopanna_WM19_%287%29_%2848521871331%29.jpg/960px-Bopanna_WM19_%287%29_%2848521871331%29.jpg" class="card-img-top" style="object-position: top;" alt="Rohan Bopanna">
+                        <div class="card-body text-center d-flex flex-column">
+                            <h5 class="card-title fw-bold">Rohan Bopanna</h5>
+                            <p class="card-text text-muted">India</p>
+                            <button class="btn btn-outline-success rounded-pill w-100 mt-auto" onclick="showAchievements('Rohan Bopanna', '2 Grand Slam Titles (1 Doubles, 1 Mixed)\nOldest World No. 1 in Men\'s Doubles\n24 ATP Tour Doubles Titles')">View Achievements</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Player 4 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card player-card h-100 shadow-sm border-0">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Mahesh_Bhupathi_US_Open_2009-2010-01-02.jpg/960px-Mahesh_Bhupathi_US_Open_2009-2010-01-02.jpg" class="card-img-top" style="object-position: top;" alt="Mahesh Bhupathi">
+                        <div class="card-body text-center d-flex flex-column">
+                            <h5 class="card-title fw-bold">Mahesh Bhupathi</h5>
+                            <p class="card-text text-muted">India</p>
+                            <button class="btn btn-outline-success rounded-pill w-100 mt-auto" onclick="showAchievements('Mahesh Bhupathi', '4 Doubles Grand Slam Titles\n8 Mixed Doubles Grand Slam Titles\nFirst Indian to win a Grand Slam tournament (1997)')">View Achievements</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rules Section -->
+    <section id="rules" class="py-5">
+        <div class="container py-4">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <img src="https://images.unsplash.com/photo-1595435742656-5272d0b3fa82?auto=format&fit=crop&w=800&q=80" class="img-fluid rounded-4 shadow" alt="Tennis Court">
+                </div>
+                <div class="col-lg-6 px-lg-5">
+                    <h2 class="fw-bold mb-4 section-title">Basic Tennis Rules</h2>
+                    <ul class="list-group list-group-flush shadow-sm rounded">
+                        <li class="list-group-item bg-transparent py-3 border-bottom"><i class="fw-bold text-success me-2">1.</i> Scoring goes: 15, 30, 40, Game. Deuce at 40-40.</li>
+                        <li class="list-group-item bg-transparent py-3 border-bottom"><i class="fw-bold text-success me-2">2.</i> A player must win 6 games (by a margin of 2) to win a set.</li>
+                        <li class="list-group-item bg-transparent py-3 border-bottom"><i class="fw-bold text-success me-2">3.</i> The ball must land within the court boundaries to be considered "in".</li>
+                        <li class="list-group-item bg-transparent py-3 border-bottom"><i class="fw-bold text-success me-2">4.</i> Players have two chances (first and second serve) to serve the ball into the correct service box.</li>
+                        <li class="list-group-item bg-transparent py-3"><i class="fw-bold text-success me-2">5.</i> Touching the net or crossing to the opponent's side results in losing the point.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section id="schedule" class="py-5 bg-light">
+        <div class="container py-4">
+            <h2 class="text-center fw-bold mb-5 section-title">Grand Slam Schedule</h2>
+            <div class="table-responsive shadow-sm rounded bg-white">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead class="table-success">
+                        <tr>
+                            <th scope="col" class="py-3 px-4">Tournament</th>
+                            <th scope="col" class="py-3 px-4">Location</th>
+                            <th scope="col" class="py-3 px-4">Surface</th>
+                            <th scope="col" class="py-3 px-4">Typical Month</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="fw-bold px-4 py-3">Australian Open</td>
+                            <td class="px-4 py-3">Melbourne, Australia</td>
+                            <td class="px-4 py-3"><span class="badge bg-primary rounded-pill">Hard Court</span></td>
+                            <td class="px-4 py-3">January</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold px-4 py-3">French Open (Roland Garros)</td>
+                            <td class="px-4 py-3">Paris, France</td>
+                            <td class="px-4 py-3"><span class="badge bg-danger rounded-pill">Clay Court</span></td>
+                            <td class="px-4 py-3">May - June</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold px-4 py-3">Wimbledon</td>
+                            <td class="px-4 py-3">London, UK</td>
+                            <td class="px-4 py-3"><span class="badge bg-success rounded-pill">Grass Court</span></td>
+                            <td class="px-4 py-3">June - July</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold px-4 py-3">US Open</td>
+                            <td class="px-4 py-3">New York City, USA</td>
+                            <td class="px-4 py-3"><span class="badge bg-primary rounded-pill">Hard Court</span></td>
+                            <td class="px-4 py-3">August - September</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="footer bg-dark text-white text-center py-5">
+        <div class="container">
+            <h4 class="fw-bold mb-3">Tennis World Hub</h4>
+            <p class="text-muted mb-4">Dedicated to the fans, players, and the love of the game.</p>
+            <div class="d-flex justify-content-center gap-3 mb-4">
+                <a href="#" class="btn btn-outline-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                    <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="FB" width="20" class="filter-white">
+                </a>
+                <a href="#" class="btn btn-outline-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                    <img src="https://cdn-icons-png.flaticon.com/512/733/733558.png" alt="IG" width="20" class="filter-white">
+                </a>
+                <a href="#" class="btn btn-outline-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                    <img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="TW" width="20" class="filter-white">
+                </a>
+            </div>
+            <p class="mb-0 small text-muted">&copy; 2026 Tennis World Hub. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script> <!-- SweetAlert for modals -->
+    <script src="script.js"></script>
+</body>
+</html>

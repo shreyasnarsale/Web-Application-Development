@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MYCITY | Pune Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Oswald:wght@400;500;600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Responsive navigation bar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top navbar-glass">
+    <div class="container">
+      <a class="navbar-brand fw-bold city-brand" href="#home">MYCITY Pune</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#landmarks">Landmarks</a></li>
+          <li class="nav-item"><a class="nav-link" href="#footer">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero header section -->
+  <header id="home" class="hero-section">
+    <div class="container position-relative">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7 text-center text-lg-start">
+          <p class="hero-tagline mb-3">Web Application Development Project</p>
+          <h1 class="display-3 fw-bold city-heading mb-3">Pune</h1>
+          <p class="hero-text mb-4">
+            Explore the heritage, culture, and modern identity of Pune through a clean,
+            responsive city webpage built with HTML, CSS, Bootstrap, and JavaScript.
+          </p>
+          <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3">
+            <a href="#landmarks" class="btn btn-primary btn-lg px-4 rounded-pill shadow-sm">Explore Landmarks</a>
+            <a href="#about" class="btn btn-outline-light btn-lg px-4 rounded-pill">Learn More</a>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="hero-card">
+            <div class="hero-card-header">
+              <span class="badge text-bg-light mb-3">City Snapshot</span>
+              <h2 class="h3 fw-bold mb-2">Pune at a glance</h2>
+              <p class="mb-0">A balanced blend of tradition, education, food, and youthful energy.</p>
+            </div>
+            <div class="row g-3 mt-3">
+              <div class="col-6">
+                <div class="stat-box">
+                  <span class="stat-value">4+</span>
+                  <span class="stat-label">Landmarks</span>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="stat-box">
+                  <span class="stat-value">1</span>
+                  <span class="stat-label">Responsive Page</span>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="city-fact">
+                  <i class="bi bi-geo-alt-fill me-2"></i>
+                  Known for history, hill forts, spiritual places, and vibrant city life.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- About section -->
+    <section id="about" class="section-pad about-section">
+      <div class="container">
+        <div class="section-heading text-center mx-auto">
+          <span class="section-kicker">About This City</span>
+          <h2>Why Pune is a great MYCITY example</h2>
+          <p>
+            Pune is a practical choice for a WAD project because it offers a clear mix of
+            cultural heritage, architecture, and modern development that can be showcased beautifully.
+          </p>
+        </div>
+        <div class="row g-4 mt-1">
+          <div class="col-md-4">
+            <div class="about-card accent-a">
+              <i class="bi bi-building display-6"></i>
+              <h3>Heritage</h3>
+              <p>Historic forts, palaces, and temples give the page a strong local identity.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="about-card accent-b">
+              <i class="bi bi-mortarboard display-6"></i>
+              <h3>Education</h3>
+              <p>Known as an education hub, Pune reflects youth, progress, and innovation.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="about-card accent-c">
+              <i class="bi bi-cup-hot display-6"></i>
+              <h3>Lifestyle</h3>
+              <p>Food, culture, and a lively atmosphere make the city friendly for visitors.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Landmark cards with image/info toggles -->
+    <section id="landmarks" class="section-pad landmarks-section">
+      <div class="container">
+        <div class="section-heading text-center mx-auto">
+          <span class="section-kicker">Interactive Landmarks</span>
+          <h2>Discover four famous places in Pune</h2>
+          <p>Click the buttons to show or hide images and details for each landmark.</p>
+        </div>
+
+        <div class="row g-4 mt-1">
+          <div class="col-lg-6">
+            <article class="landmark-card theme-heritage">
+              <div class="landmark-top">
+                <span class="landmark-badge">Historic Fort</span>
+                <h3 class="landmark-title font-heritage">Shaniwar Wada</h3>
+                <p class="landmark-summary">A symbol of Pune's royal past and one of its most iconic monuments.</p>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-accent js-toggle-panel" data-target="shaniwar-wada-image" data-label="Image" aria-controls="shaniwar-wada-image" aria-expanded="false">Show Image</button>
+                <button class="btn btn-outline-accent js-toggle-panel" data-target="shaniwar-wada-info" data-label="Info" aria-controls="shaniwar-wada-info" aria-expanded="false">Show Info</button>
+              </div>
+              <div id="shaniwar-wada-image" class="toggle-panel d-none mt-4">
+                <img src="assets/images/shaniwar-wada.svg" class="img-fluid rounded-4 shadow-sm" alt="Illustration of Shaniwar Wada" />
+              </div>
+              <div id="shaniwar-wada-info" class="toggle-panel d-none mt-4 info-box">
+                <p><strong>Highlight:</strong> Grand fort entrance and historical significance.</p>
+                <ul class="mb-0">
+                  <li>Built as a royal seat of the Peshwas.</li>
+                  <li>Perfect for history lovers and students.</li>
+                  <li>Looks beautiful in heritage-themed layouts.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-lg-6">
+            <article class="landmark-card theme-palace">
+              <div class="landmark-top">
+                <span class="landmark-badge">Peaceful Heritage</span>
+                <h3 class="landmark-title font-modern">Aga Khan Palace</h3>
+                <p class="landmark-summary">A calm, elegant landmark known for its historical and national importance.</p>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-accent js-toggle-panel" data-target="aga-khan-image" data-label="Image" aria-controls="aga-khan-image" aria-expanded="false">Show Image</button>
+                <button class="btn btn-outline-accent js-toggle-panel" data-target="aga-khan-info" data-label="Info" aria-controls="aga-khan-info" aria-expanded="false">Show Info</button>
+              </div>
+              <div id="aga-khan-image" class="toggle-panel d-none mt-4">
+                <img src="assets/images/aga-khan-palace.svg" class="img-fluid rounded-4 shadow-sm" alt="Illustration of Aga Khan Palace" />
+              </div>
+              <div id="aga-khan-info" class="toggle-panel d-none mt-4 info-box">
+                <p><strong>Highlight:</strong> Beautiful architecture and peaceful surroundings.</p>
+                <ul class="mb-0">
+                  <li>Famous for its role in Indian history.</li>
+                  <li>Ideal for a calm and elegant visual theme.</li>
+                  <li>Offers a strong contrast to the fort design.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-lg-6">
+            <article class="landmark-card theme-fort">
+              <div class="landmark-top">
+                <span class="landmark-badge">Hill Fort</span>
+                <h3 class="landmark-title font-bold">Sinhagad Fort</h3>
+                <p class="landmark-summary">A scenic fort famous for trekking, sunrise views, and Maratha history.</p>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-accent js-toggle-panel" data-target="sinhagad-image" data-label="Image" aria-controls="sinhagad-image" aria-expanded="false">Show Image</button>
+                <button class="btn btn-outline-accent js-toggle-panel" data-target="sinhagad-info" data-label="Info" aria-controls="sinhagad-info" aria-expanded="false">Show Info</button>
+              </div>
+              <div id="sinhagad-image" class="toggle-panel d-none mt-4">
+                <img src="assets/images/sinhagad-fort.svg" class="img-fluid rounded-4 shadow-sm" alt="Illustration of Sinhagad Fort" />
+              </div>
+              <div id="sinhagad-info" class="toggle-panel d-none mt-4 info-box">
+                <p><strong>Highlight:</strong> Nature, adventure, and history in one place.</p>
+                <ul class="mb-0">
+                  <li>Popular destination for trekking.</li>
+                  <li>Great for descriptive text and scenic visuals.</li>
+                  <li>Represents Pune's adventurous side.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-lg-6">
+            <article class="landmark-card theme-temple">
+              <div class="landmark-top">
+                <span class="landmark-badge">Spiritual Place</span>
+                <h3 class="landmark-title font-calm">Dagdusheth Halwai Ganpati Temple</h3>
+                <p class="landmark-summary">A famous temple known for devotion, celebrations, and city pride.</p>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-accent js-toggle-panel" data-target="dagdusheth-image" data-label="Image" aria-controls="dagdusheth-image" aria-expanded="false">Show Image</button>
+                <button class="btn btn-outline-accent js-toggle-panel" data-target="dagdusheth-info" data-label="Info" aria-controls="dagdusheth-info" aria-expanded="false">Show Info</button>
+              </div>
+              <div id="dagdusheth-image" class="toggle-panel d-none mt-4">
+                <img src="assets/images/dagdusheth-temple.svg" class="img-fluid rounded-4 shadow-sm" alt="Illustration of Dagdusheth Halwai Ganpati Temple" />
+              </div>
+              <div id="dagdusheth-info" class="toggle-panel d-none mt-4 info-box">
+                <p><strong>Highlight:</strong> One of the most beloved temples in Pune.</p>
+                <ul class="mb-0">
+                  <li>Beautiful during festivals and celebrations.</li>
+                  <li>Uses rich colors and a warm visual style.</li>
+                  <li>Adds cultural depth to the project.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer section -->
+  <footer id="footer" class="footer-section">
+    <div class="container">
+      <div class="row align-items-center g-3">
+        <div class="col-md-8">
+          <h2 class="h5 mb-2">MYCITY Pune</h2>
+          <p class="mb-0">A responsive city webpage created for a WAD project using Bootstrap and JavaScript.</p>
+        </div>
+        <div class="col-md-4 text-md-end">
+          <p class="mb-1">Built for learning and presentation</p>
+          <p class="mb-0">&copy; <span id="currentYear"></span> MYCITY Project</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

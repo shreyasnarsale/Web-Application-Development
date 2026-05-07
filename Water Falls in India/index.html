@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Incredible Waterfalls of India</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark custom-navbar sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">Nature's Marvels</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-toggle="target" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#waterfalls">Waterfalls</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header / Hero Section -->
+    <header class="hero-section text-center text-white d-flex align-items-center justify-content-center">
+        <div class="container hero-content">
+            <h1 class="display-3 fw-bold mb-3">Incredible Waterfalls of India</h1>
+            <p class="lead mb-4">Discover the breathtaking beauty and majestic power of nature's finest cascades.</p>
+            <a href="#waterfalls" class="btn btn-primary btn-lg custom-btn">Explore Now</a>
+        </div>
+    </header>
+
+    <!-- Waterfalls Section -->
+    <section id="waterfalls" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title fw-bold">Famous Waterfalls</h2>
+                <div class="title-underline"></div>
+            </div>
+
+            <div class="row g-4">
+                <!-- Jog Falls Card -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card waterfall-card h-100 shadow-sm border-0">
+                        <div class="card-img-wrapper">
+                            <img src="images/jog_falls.png" class="card-img-top" alt="Jog Falls">
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title fw-bold">Jog Falls</h5>
+                            <p class="card-text text-muted flex-grow-1">Located in Karnataka, it is one of the highest plunge waterfalls in India, created by the Sharavathi River.</p>
+                            <button class="btn btn-outline-primary btn-reach mt-3" data-id="jog" data-bs-toggle="modal" data-bs-target="#reachModal">How to Reach</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dudhsagar Falls Card -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card waterfall-card h-100 shadow-sm border-0">
+                        <div class="card-img-wrapper">
+                            <img src="images/dudhsagar_falls.png" class="card-img-top" alt="Dudhsagar Falls">
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title fw-bold">Dudhsagar Falls</h5>
+                            <p class="card-text text-muted flex-grow-1">A stunning four-tiered waterfall on the Mandovi River in Goa, looking like a literal sea of milk.</p>
+                            <button class="btn btn-outline-primary btn-reach mt-3" data-id="dudhsagar" data-bs-toggle="modal" data-bs-target="#reachModal">How to Reach</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Athirappilly Falls Card -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card waterfall-card h-100 shadow-sm border-0">
+                        <div class="card-img-wrapper">
+                            <img src="images/athirappilly_falls.png" class="card-img-top" alt="Athirappilly Falls">
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title fw-bold">Athirappilly Falls</h5>
+                            <p class="card-text text-muted flex-grow-1">Known as the Niagara of India, this magnificent waterfall in Kerala is surrounded by lush green forests.</p>
+                            <button class="btn btn-outline-primary btn-reach mt-3" data-id="athirappilly" data-bs-toggle="modal" data-bs-target="#reachModal">How to Reach</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nohkalikai Falls Card -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card waterfall-card h-100 shadow-sm border-0">
+                        <div class="card-img-wrapper">
+                            <img src="images/nohkalikai_falls.png" class="card-img-top" alt="Nohkalikai Falls">
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title fw-bold">Nohkalikai Falls</h5>
+                            <p class="card-text text-muted flex-grow-1">The tallest plunge waterfall in India, located in Meghalaya, cascading beautifully into a deep green pool.</p>
+                            <button class="btn btn-outline-primary btn-reach mt-3" data-id="nohkalikai" data-bs-toggle="modal" data-bs-target="#reachModal">How to Reach</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dynamic Modal for 'How to Reach' -->
+    <div class="modal fade" id="reachModal" tabindex="-1" aria-labelledby="reachModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content custom-modal">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="reachModalLabel">How to Reach</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="reachModalBody">
+                    <!-- Dynamic content will be injected here by script.js -->
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5 bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title fw-bold">Get In Touch</h2>
+                <div class="title-underline"></div>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <!-- Contact Details -->
+                <div class="col-md-5">
+                    <div class="contact-info p-4 h-100 rounded shadow-sm" style="background-color: var(--light-bg);">
+                        <h4 class="fw-bold mb-4" style="color: var(--primary-color);">Contact Details</h4>
+                        <div class="mb-4 d-flex align-items-center">
+                            <div class="contact-icon me-3 fs-3">📍</div>
+                            <div>
+                                <h6 class="fw-bold mb-0">Office Address</h6>
+                                <p class="text-muted mb-0">123 Nature Trail, Tourism Dept, New Delhi, India 110001</p>
+                            </div>
+                        </div>
+                        <div class="mb-4 d-flex align-items-center">
+                            <div class="contact-icon me-3 fs-3">📞</div>
+                            <div>
+                                <h6 class="fw-bold mb-0">Phone Number</h6>
+                                <p class="text-muted mb-0">+91 98765 43210</p>
+                            </div>
+                        </div>
+                        <div class="mb-4 d-flex align-items-center">
+                            <div class="contact-icon me-3 fs-3">✉️</div>
+                            <div>
+                                <h6 class="fw-bold mb-0">Email Address</h6>
+                                <p class="text-muted mb-0">info@incrediblewaterfalls.in</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Contact Form -->
+                <div class="col-md-7">
+                    <form class="p-4 border rounded shadow-sm bg-white h-100 d-flex flex-column justify-content-center">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="name" class="form-label fw-bold">Full Name</label>
+                                <input type="text" class="form-control" id="name" placeholder="John Doe" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="email" class="form-label fw-bold">Email Address</label>
+                                <input type="email" class="form-control" id="email" placeholder="john@example.com" required>
+                            </div>
+                            <div class="col-12">
+                                <label for="message" class="form-label fw-bold">Message</label>
+                                <textarea class="form-control" id="message" rows="4" placeholder="How can we help you?" required></textarea>
+                            </div>
+                            <div class="col-12 mt-4">
+                                <button type="submit" class="btn custom-btn w-100 text-white">Send Message</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="custom-footer text-center py-4 text-white">
+        <div class="container">
+            <h5 class="mb-2">Experience Nature's Wonders</h5>
+            <p class="mb-0 small">&copy; 2026 Incredible Waterfalls of India. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmxc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>

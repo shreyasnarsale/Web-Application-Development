@@ -1,0 +1,340 @@
+/* General page theme */
+:root {
+  --bg-dark: #081120;
+  --bg-soft: #10203a;
+  --card: rgba(12, 23, 43, 0.82);
+  --card-border: rgba(255, 255, 255, 0.1);
+  --accent: #ffbe3b;
+  --text: #eaf1ff;
+  --muted: rgba(234, 241, 255, 0.7);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(255, 190, 59, 0.16), transparent 28%),
+    radial-gradient(circle at top right, rgba(88, 132, 255, 0.18), transparent 26%),
+    linear-gradient(180deg, #06101e 0%, #081120 46%, #0d1830 100%);
+  min-height: 100vh;
+}
+
+a {
+  text-decoration: none;
+}
+
+.navbar-glass {
+  background: rgba(6, 16, 30, 0.82);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), #ffd86b);
+  color: #111;
+}
+
+.nav-link {
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #fff !important;
+}
+
+.nav-search .input-group-text,
+.nav-search .form-control {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.nav-search .input-group-text,
+.search-field,
+.nav-search .form-control {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+.nav-search .form-control::placeholder,
+.search-field::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.profile-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  display: inline-grid;
+  place-items: center;
+}
+
+.hero-section {
+  position: relative;
+  overflow: hidden;
+  padding: 1rem 0 2rem;
+}
+
+.hero-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.03), transparent 50%);
+  pointer-events: none;
+}
+
+.hero-pill,
+.section-label {
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.glass-card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 1.25rem;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25);
+}
+
+.hero-card {
+  min-height: 100%;
+}
+
+.stat-box,
+.deal-card,
+.booking-summary,
+.upcoming-list li,
+.profile-stats > div {
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.stat-box {
+  padding: 1rem;
+}
+
+.stat-box h3,
+.profile-stats span {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.stat-box p,
+.deal-card p,
+.booking-summary p,
+.upcoming-list small,
+.profile-stats small {
+  color: var(--muted);
+}
+
+.panel-section {
+  margin-top: -1rem;
+}
+
+.dashboard-layout {
+  align-items: flex-start;
+}
+
+.dashboard-sidebar {
+  position: sticky;
+  top: 5.5rem;
+}
+
+.dashboard-sidebar > .glass-card {
+  margin-bottom: 1rem;
+}
+
+.dashboard-sidebar > .glass-card:last-child {
+  margin-bottom: 0;
+}
+
+.dashboard-main > .glass-card {
+  margin-bottom: 0;
+}
+
+.search-field {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.search-field:focus {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border-color: rgba(255, 190, 59, 0.5);
+  box-shadow: 0 0 0 0.2rem rgba(255, 190, 59, 0.15);
+}
+
+.flight-table {
+  --bs-table-bg: transparent;
+  --bs-table-color: #fff;
+}
+
+.flight-table thead th {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 600;
+}
+
+.flight-table tbody tr {
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.flight-table tbody tr:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.airline-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.price {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.booking-summary {
+  padding: 1rem;
+}
+
+.booking-summary h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.booking-summary .detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+  color: #fff;
+}
+
+.deal-card,
+.upcoming-list li,
+.profile-stats > div {
+  padding: 1rem;
+}
+
+.upcoming-list li {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 0.25rem 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.upcoming-list span {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.upcoming-list strong,
+.upcoming-list small {
+  display: block;
+}
+
+.avatar-circle {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--accent), #ff8d6b);
+  color: #111;
+  font-size: 1.75rem;
+  flex: 0 0 auto;
+}
+
+.profile-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.profile-stats > div {
+  text-align: center;
+}
+
+.profile-modal {
+  background: linear-gradient(180deg, rgba(8, 17, 32, 0.98), rgba(12, 23, 43, 0.98));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.25rem;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.modal-content .btn-close-white {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+.btn-warning {
+  color: #1a1a1a;
+  font-weight: 700;
+}
+
+.btn-warning:hover {
+  filter: brightness(1.05);
+}
+
+.btn-outline-light:hover {
+  color: #081120;
+}
+
+.d-none {
+  display: none !important;
+}
+
+@media (max-width: 991.98px) {
+  .nav-search {
+    margin-top: 1rem;
+    width: 100%;
+  }
+
+  .nav-search .input-group,
+  .nav-search .form-control {
+    width: 100%;
+  }
+
+  .dashboard-sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hero-section {
+    padding-top: 0.5rem;
+  }
+
+  .display-5 {
+    font-size: 2.25rem;
+  }
+
+  .profile-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .upcoming-list li {
+    grid-template-columns: 1fr;
+  }
+}

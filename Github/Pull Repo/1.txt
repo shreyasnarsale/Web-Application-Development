@@ -1,0 +1,41 @@
+STEP 1: Clone Repository (if needed)
+git clone https://github.com/your-username/repository-name.git
+
+STEP 2: Navigate to Folder
+cd repository-name
+
+STEP 3: Check Status
+git status
+
+STEP 4: Create New Branch
+git branch feature-branch
+
+STEP 5: Switch to Branch
+git checkout feature-branch
+
+STEP 6: Make Changes in Files
+
+STEP 7: Add Changes
+git add .
+
+STEP 8: Commit Changes
+git commit -m "Added new feature"
+
+STEP 9: Push Branch to GitHub
+git push origin feature-branch
+
+STEP 10: Switch Back to Main Branch
+git checkout main
+
+STEP 11: Pull Latest Changes
+git pull origin main
+
+STEP 12: Merge Branch
+git merge feature-branch
+
+STEP 13: Push Updated Code
+git push origin main
+
+OUTPUT:
+- Branch created and merged successfully
+- Code updated on GitHub

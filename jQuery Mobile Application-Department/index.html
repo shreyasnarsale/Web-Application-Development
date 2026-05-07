@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Department Information Portal</title>
+    
+    <!-- jQuery Mobile CSS -->
+    <link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css">
+    
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-1.11.3.min.js"></script>
+    
+    <!-- jQuery Mobile JS -->
+    <script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+    
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</head>
+<body>
+
+<!-- ========== HOME PAGE ========== -->
+<div data-role="page" id="homePage" class="home-page">
+    
+    <!-- Header -->
+    <div data-role="header" data-position="fixed">
+        <h1>College Department Portal</h1>
+        <p class="header-subtitle">Explore Our Departments</p>
+    </div>
+    
+    <!-- Main Content -->
+    <div role="main" class="ui-content">
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+            <h2>Welcome to Our College</h2>
+            <p>Discover detailed information about all our departments. Click on any department to learn more about courses, faculty, facilities, and more.</p>
+        </div>
+        
+        <!-- Department Grid Container -->
+        <div class="department-grid">
+            
+            <!-- Department 1: IT -->
+            <div class="department-card">
+                <div class="dept-header it-header">
+                    <h3>IT</h3>
+                </div>
+                <div class="dept-content">
+                    <p class="dept-full-name">Information Technology</p>
+                    <p class="dept-description">Modern technology and software development</p>
+                </div>
+                <a href="departments/it-dept.html" class="ui-btn ui-btn-primary ui-corner-all dept-btn">Learn More</a>
+            </div>
+            
+            <!-- Department 2: COMP -->
+            <div class="department-card">
+                <div class="dept-header comp-header">
+                    <h3>COMP</h3>
+                </div>
+                <div class="dept-content">
+                    <p class="dept-full-name">Computer Science</p>
+                    <p class="dept-description">Advanced computing and algorithms</p>
+                </div>
+                <a href="departments/comp-dept.html" class="ui-btn ui-btn-primary ui-corner-all dept-btn">Learn More</a>
+            </div>
+            
+            <!-- Department 3: ETC -->
+            <div class="department-card">
+                <div class="dept-header etc-header">
+                    <h3>ETC</h3>
+                </div>
+                <div class="dept-content">
+                    <p class="dept-full-name">Electronics & Telecom</p>
+                    <p class="dept-description">Communication and electronic systems</p>
+                </div>
+                <a href="departments/etc-dept.html" class="ui-btn ui-btn-primary ui-corner-all dept-btn">Learn More</a>
+            </div>
+            
+            <!-- Department 4: MECH -->
+            <div class="department-card">
+                <div class="dept-header mech-header">
+                    <h3>MECH</h3>
+                </div>
+                <div class="dept-content">
+                    <p class="dept-full-name">Mechanical Engineering</p>
+                    <p class="dept-description">Design and mechanical systems</p>
+                </div>
+                <a href="departments/mech-dept.html" class="ui-btn ui-btn-primary ui-corner-all dept-btn">Learn More</a>
+            </div>
+            
+            <!-- Department 5: ELECT -->
+            <div class="department-card">
+                <div class="dept-header elect-header">
+                    <h3>ELECT</h3>
+                </div>
+                <div class="dept-content">
+                    <p class="dept-full-name">Electrical Engineering</p>
+                    <p class="dept-description">Power systems and electrical devices</p>
+                </div>
+                <a href="departments/elect-dept.html" class="ui-btn ui-btn-primary ui-corner-all dept-btn">Learn More</a>
+            </div>
+            
+        </div>
+        
+    </div>
+    
+    <!-- Footer -->
+    <div data-role="footer" data-position="fixed">
+        <h4>© 2026 College Department Information Portal | All Rights Reserved</h4>
+    </div>
+    
+</div>
+
+</body>
+</html>

@@ -1,0 +1,182 @@
+/* Base page styling */
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background:
+        radial-gradient(circle at top, rgba(0, 123, 255, 0.18), transparent 28%),
+        linear-gradient(180deg, #f4f8ff 0%, #e8f0ff 100%);
+}
+
+.app-page {
+    min-height: 100vh;
+}
+
+.app-header,
+.app-footer {
+    background: linear-gradient(90deg, #0f4c81, #1976d2) !important;
+    color: #ffffff !important;
+    border: none !important;
+    text-shadow: none !important;
+}
+
+.app-header h1,
+.app-footer h4 {
+    margin: 0.6rem 0;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+.ui-content {
+    padding: 1rem;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.hero-card {
+    background: linear-gradient(135deg, #ffffff, #f2f8ff);
+    border-radius: 18px;
+    padding: 1.3rem;
+    margin: 1rem 0 1.25rem;
+    box-shadow: 0 12px 32px rgba(16, 59, 102, 0.12);
+    border: 1px solid rgba(25, 118, 210, 0.12);
+}
+
+.hero-card h2 {
+    margin: 0 0 0.5rem;
+    color: #0f4c81;
+}
+
+.hero-card p {
+    margin: 0;
+    color: #4a5f77;
+    line-height: 1.6;
+}
+
+.feedback-form {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 1.25rem;
+    box-shadow: 0 14px 34px rgba(15, 76, 129, 0.14);
+    border: 1px solid rgba(25, 118, 210, 0.1);
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.45rem;
+    font-weight: 700;
+    color: #183b5b;
+}
+
+.required {
+    color: #d32f2f;
+}
+
+.feedback-form input,
+.feedback-form select,
+.feedback-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #c8d8ea;
+    border-radius: 12px;
+    background: #fbfdff;
+    color: #17324d;
+    padding: 0.85rem 0.95rem;
+    font-size: 1rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.feedback-form textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.feedback-form input:focus,
+.feedback-form select:focus,
+.feedback-form textarea:focus {
+    border-color: #1976d2;
+    box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.16);
+    outline: none;
+}
+
+.toggle-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* Customize the jQuery Mobile flipswitch area */
+.toggle-block .ui-flipswitch {
+    margin-top: 0.2rem;
+    border-radius: 999px;
+    border: 1px solid #b8cbe0;
+    background: linear-gradient(180deg, #edf4fb, #ffffff);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.toggle-block .ui-flipswitch.ui-flipswitch-active {
+    border-color: #1976d2;
+    background: linear-gradient(180deg, #d9ecff, #ffffff);
+}
+
+.submit-btn {
+    margin-top: 1.25rem !important;
+    border: none !important;
+    background: linear-gradient(90deg, #1976d2, #0f4c81) !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    text-shadow: none !important;
+    border-radius: 999px !important;
+    padding: 0.9rem 1.2rem !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.submit-btn:hover,
+.submit-btn:focus {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 20px rgba(15, 76, 129, 0.2);
+}
+
+.message-box {
+    margin: 1rem 0 2rem;
+    padding: 0;
+}
+
+.message-box .success,
+.message-box .error {
+    border-radius: 14px;
+    padding: 0.95rem 1rem;
+    font-weight: 700;
+}
+
+.message-box .success {
+    background: #e8f7ec;
+    color: #1b6e31;
+    border: 1px solid #b9e2c2;
+}
+
+.message-box .error {
+    background: #fff0f0;
+    color: #b42318;
+    border: 1px solid #f5b7b1;
+}
+
+@media (max-width: 600px) {
+    .ui-content {
+        padding: 0.75rem;
+    }
+
+    .hero-card,
+    .feedback-form {
+        border-radius: 16px;
+        padding: 1rem;
+    }
+
+    .app-header h1,
+    .app-footer h4 {
+        font-size: 0.98rem;
+    }
+}

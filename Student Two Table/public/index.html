@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- 
+        ===================================================
+        WAD Project: Student Two Table Display
+        ===================================================
+        
+        Document Title: Student Records Management System
+        Description: Displays student records in two tables
+        Technology: HTML5, Bootstrap5, CSS3
+        
+        ===================================================
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Student Records Management System - View student results and CGPA">
+    <meta name="keywords" content="students, records, results, CGPA, management">
+    <meta name="author" content="Your Name">
+    
+    <!-- Page Title -->
+    <title>Student Records Management System</title>
+    
+    <!-- Bootstrap 5 CDN - CSS -->
+    <!-- Bootstrap provides responsive grid system and pre-built components -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons - Optional but makes UI beautiful -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS Stylesheet -->
+    <!-- This file contains our custom styling for the tables and layout -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 
+        ===================================================
+        HEADER SECTION
+        ===================================================
+    -->
+    <header class="header-section">
+        <nav class="navbar navbar-dark navbar-expand-lg">
+            <div class="container-fluid">
+                <!-- Brand/Logo -->
+                <a class="navbar-brand fw-bold" href="#">
+                    <i class="fas fa-graduation-cap"></i> 
+                    Student Records System
+                </a>
+            </div>
+        </nav>
+        
+        <!-- Page Title and Description -->
+        <div class="page-title-section">
+            <div class="container">
+                <h1 class="page-title">
+                    <i class="fas fa-book"></i> 
+                    Student Academic Records
+                </h1>
+                <p class="page-subtitle">
+                    View student results and CGPA at a glance
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- 
+        ===================================================
+        MAIN CONTENT SECTION
+        ===================================================
+    -->
+    <main class="main-content">
+        <div class="container-fluid">
+            <div class="row g-4">
+                
+                <!-- 
+                    ==========================================
+                    TABLE 1: STUDENT RESULTS (LEFT SIDE)
+                    ==========================================
+                    
+                    Bootstrap Column: col-md-6 (50% on medium screens and up)
+                    This table displays Student Names and their Results (Pass/Fail)
+                -->
+                <div class="col-12 col-md-6">
+                    <div class="table-wrapper">
+                        <!-- Table Header -->
+                        <div class="table-header">
+                            <h2 class="table-title">
+                                <i class="fas fa-check-circle"></i> 
+                                Student Results
+                            </h2>
+                            <span class="table-subtitle">Pass/Fail Status</span>
+                        </div>
+                        
+                        <!-- Table Container -->
+                        <div class="table-container table-results">
+                            <table class="table table-hover">
+                                <!-- Table Head -->
+                                <thead class="table-results-head">
+                                    <tr>
+                                        <th class="col-serial">
+                                            <i class="fas fa-hashtag"></i> S.No
+                                        </th>
+                                        <th class="col-name">
+                                            <i class="fas fa-user"></i> Student Name
+                                        </th>
+                                        <th class="col-result">
+                                            <i class="fas fa-poll"></i> Result
+                                        </th>
+                                    </tr>
+                                </thead>
+                                
+                                <!-- Table Body -->
+                                <!-- Student Records: 5 students with their results -->
+                                <tbody class="table-results-body">
+                                    <!-- Student 1: Passed -->
+                                    <tr class="result-row">
+                                        <td class="serial">1</td>
+                                        <td class="name">Aisha Patel</td>
+                                        <td class="result">
+                                            <span class="badge badge-pass">
+                                                <i class="fas fa-check"></i> PASS
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    
+                                    <!-- Student 2: Passed -->
+                                    <tr class="result-row">
+                                        <td class="serial">2</td>
+                                        <td class="name">Rohan Sharma</td>
+                                        <td class="result">
+                                            <span class="badge badge-pass">
+                                                <i class="fas fa-check"></i> PASS
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    
+                                    <!-- Student 3: Failed -->
+                                    <tr class="result-row">
+                                        <td class="serial">3</td>
+                                        <td class="name">Priya Gupta</td>
+                                        <td class="result">
+                                            <span class="badge badge-fail">
+                                                <i class="fas fa-times"></i> FAIL
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    
+                                    <!-- Student 4: Passed -->
+                                    <tr class="result-row">
+                                        <td class="serial">4</td>
+                                        <td class="name">Arjun Singh</td>
+                                        <td class="result">
+                                            <span class="badge badge-pass">
+                                                <i class="fas fa-check"></i> PASS
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    
+                                    <!-- Student 5: Passed -->
+                                    <tr class="result-row">
+                                        <td class="serial">5</td>
+                                        <td class="name">Sneha Desai</td>
+                                        <td class="result">
+                                            <span class="badge badge-pass">
+                                                <i class="fas fa-check"></i> PASS
+                                            </span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- Table Statistics -->
+                        <div class="table-stats">
+                            <div class="stat">
+                                <span class="stat-label">Total Students:</span>
+                                <span class="stat-value">5</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Passed:</span>
+                                <span class="stat-value passed">4</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Failed:</span>
+                                <span class="stat-value failed">1</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 
+                    ==========================================
+                    TABLE 2: STUDENT CGPA (RIGHT SIDE)
+                    ==========================================
+                    
+                    Bootstrap Column: col-md-6 (50% on medium screens and up)
+                    This table displays Student Names and their CGPA scores
+                -->
+                <div class="col-12 col-md-6">
+                    <div class="table-wrapper">
+                        <!-- Table Header -->
+                        <div class="table-header">
+                            <h2 class="table-title">
+                                <i class="fas fa-star"></i> 
+                                Student CGPA
+                            </h2>
+                            <span class="table-subtitle">Cumulative Grade Point Average</span>
+                        </div>
+                        
+                        <!-- Table Container -->
+                        <div class="table-container table-cgpa">
+                            <table class="table table-hover">
+                                <!-- Table Head -->
+                                <thead class="table-cgpa-head">
+                                    <tr>
+                                        <th class="col-serial">
+                                            <i class="fas fa-hashtag"></i> S.No
+                                        </th>
+                                        <th class="col-name">
+                                            <i class="fas fa-user"></i> Student Name
+                                        </th>
+                                        <th class="col-cgpa">
+                                            <i class="fas fa-graduation-cap"></i> CGPA
+                                        </th>
+                                    </tr>
+                                </thead>
+                                
+                                <!-- Table Body -->
+                                <!-- Student CGPA Records: 5 students with their CGPA -->
+                                <tbody class="table-cgpa-body">
+                                    <!-- Student 1: Aisha Patel - 8.5 CGPA -->
+                                    <tr class="cgpa-row">
+                                        <td class="serial">1</td>
+                                        <td class="name">Aisha Patel</td>
+                                        <td class="cgpa">
+                                            <span class="cgpa-score excellent">8.5</span>
+                                        </td>
+                                    </tr>
+                                    
+                                    <!-- Student 2: Rohan Sharma - 7.8 CGPA -->
+                                    <tr class="cgpa-row">
+                                        <td class="serial">2</td>
+                                        <td class="name">Rohan Sharma</td>
+                                        <td class="cgpa">
+                                            <span class="cgpa-score good">7.8</span>
+                                        </td>
+                                    </tr>
+                                    
+                                    <!-- Student 3: Priya Gupta - 5.2 CGPA -->
+                                    <tr class="cgpa-row">
+                                        <td class="serial">3</td>
+                                        <td class="name">Priya Gupta</td>
+                                        <td class="cgpa">
+                                            <span class="cgpa-score average">5.2</span>
+                                        </td>
+                                    </tr>
+                                    
+                                    <!-- Student 4: Arjun Singh - 8.2 CGPA -->
+                                    <tr class="cgpa-row">
+                                        <td class="serial">4</td>
+                                        <td class="name">Arjun Singh</td>
+                                        <td class="cgpa">
+                                            <span class="cgpa-score excellent">8.2</span>
+                                        </td>
+                                    </tr>
+                                    
+                                    <!-- Student 5: Sneha Desai - 9.0 CGPA -->
+                                    <tr class="cgpa-row">
+                                        <td class="serial">5</td>
+                                        <td class="name">Sneha Desai</td>
+                                        <td class="cgpa">
+                                            <span class="cgpa-score excellent">9.0</span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- Table Statistics -->
+                        <div class="table-stats">
+                            <div class="stat">
+                                <span class="stat-label">Average CGPA:</span>
+                                <span class="stat-value">7.74</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Highest:</span>
+                                <span class="stat-value highest">9.0</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Lowest:</span>
+                                <span class="stat-value lowest">5.2</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- 
+        ===================================================
+        FOOTER SECTION
+        ===================================================
+    -->
+    <footer class="footer-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <p class="footer-text">
+                        <i class="fas fa-copyright"></i> 
+                        2026 Student Records Management System | 
+                        All Rights Reserved
+                    </p>
+                    <p class="footer-links">
+                        <a href="#">About</a> | 
+                        <a href="#">Contact</a> | 
+                        <a href="#">Privacy Policy</a>
+                    </p>
+                    <p class="developer-info">
+                        Built with <i class="fas fa-heart text-danger"></i> 
+                        using Node.js, Express.js & Bootstrap
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 CDN - JavaScript -->
+    <!-- Required for Bootstrap functionality and components -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript (if needed in future) -->
+    <script src="scripts.js" type="text/javascript"></script>
+</body>
+</html>

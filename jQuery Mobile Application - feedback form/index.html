@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Feedback System</title>
+
+    <!-- jQuery Mobile CSS -->
+    <link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css">
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- jQuery and jQuery Mobile -->
+    <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+    <script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <div data-role="page" id="feedbackPage" class="app-page">
+        <header data-role="header" data-position="fixed" class="app-header">
+            <h1>Customer Feedback System</h1>
+        </header>
+
+        <main role="main" class="ui-content">
+            <section class="hero-card">
+                <h2>Share Your Experience</h2>
+                <p>Fill out the form below to help us improve our service and understand your experience better.</p>
+            </section>
+
+            <form id="feedbackForm" class="feedback-form">
+                <div class="form-group">
+                    <label for="name">Name <span class="required">*</span></label>
+                    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="mobile">Mobile Number <span class="required">*</span></label>
+                    <input type="tel" id="mobile" name="mobile" placeholder="Enter your mobile number" maxlength="10" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="rating">Rating <span class="required">*</span></label>
+                    <select id="rating" name="rating" data-native-menu="false" required>
+                        <option value="">Choose a rating</option>
+                        <option value="5">Excellent - 5 Stars</option>
+                        <option value="4">Very Good - 4 Stars</option>
+                        <option value="3">Good - 3 Stars</option>
+                        <option value="2">Average - 2 Stars</option>
+                        <option value="1">Poor - 1 Star</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="feedback">Feedback <span class="required">*</span></label>
+                    <textarea id="feedback" name="feedback" rows="5" placeholder="Write your feedback here..." required></textarea>
+                </div>
+
+                <div class="form-group toggle-block">
+                    <label for="recommend">Would you recommend us?</label>
+                    <select name="recommend" id="recommend" data-role="flipswitch" data-on-text="Yes" data-off-text="No">
+                        <option value="no">No</option>
+                        <option value="yes">Yes</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="ui-btn ui-btn-b ui-corner-all ui-shadow submit-btn">Submit Feedback</button>
+            </form>
+
+            <div id="message" class="message-box" aria-live="polite"></div>
+        </main>
+
+        <footer data-role="footer" data-position="fixed" class="app-footer">
+            <h4>Feedback Form | jQuery Mobile Application</h4>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" role="img" aria-labelledby="title desc">
+  <title id="title">Shaniwar Wada Illustration</title>
+  <desc id="desc">Stylized illustration of Shaniwar Wada with warm heritage colors.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="100%" stop-color="#fed7aa"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="520" fill="url(#sky)"/>
+  <circle cx="720" cy="110" r="52" fill="#fb923c" opacity="0.22"/>
+  <rect x="140" y="285" width="620" height="120" rx="24" fill="#9a3412"/>
+  <rect x="180" y="225" width="110" height="180" rx="14" fill="#c2410c"/>
+  <rect x="610" y="225" width="110" height="180" rx="14" fill="#c2410c"/>
+  <rect x="300" y="185" width="300" height="220" rx="20" fill="#ea580c"/>
+  <rect x="380" y="150" width="140" height="65" rx="18" fill="#fb923c"/>
+  <path d="M430 110 L450 70 L470 110 Z" fill="#7c2d12"/>
+  <rect x="410" y="105" width="80" height="55" rx="14" fill="#b45309"/>
+  <path d="M140 405 H760" stroke="#7c2d12" stroke-width="16" stroke-linecap="round"/>
+  <text x="50%" y="470" font-family="Arial, sans-serif" font-size="34" font-weight="700" text-anchor="middle" fill="#7c2d12">Shaniwar Wada</text>
+</svg>

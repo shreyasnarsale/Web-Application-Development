@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityRide Car Rentals | Premium Car Booking</title>
+    <meta name="description" content="Book premium SUVs, Sedans, Hatchbacks, and Luxury cars for your city rides with CityRide Car Rentals.">
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Google Fonts: Inter for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="bi bi-car-front-fill text-primary me-2"></i>CityRide
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto fw-semibold">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#cars">Cars</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#offers">Offers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+                <a href="#cars" class="btn btn-primary ms-lg-3 mt-2 mt-lg-0 fw-bold px-4 rounded-pill">Book Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Header Section -->
+    <header id="home" class="hero-section d-flex align-items-center position-relative">
+        <div class="overlay position-absolute w-100 h-100 bg-dark" style="opacity: 0.6;"></div>
+        <div class="container position-relative z-index-1 text-center text-white">
+            <h1 class="display-3 fw-bold mb-3 animate-fade-in-up">Premium Car Rentals in the City</h1>
+            <p class="lead mb-5 animate-fade-in-up delay-1">Experience luxury, comfort, and reliability with our top-tier fleet.</p>
+            <div class="animate-fade-in-up delay-2">
+                <a href="#cars" class="btn btn-primary btn-lg rounded-pill px-5 me-3 fw-bold">Explore Fleet</a>
+                <button class="btn btn-outline-light btn-lg rounded-pill px-5 fw-bold" id="viewOffersBtnHeader">View Offers</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Car Listing Section -->
+    <section id="cars" class="py-5 bg-light">
+        <div class="container py-4">
+            <div class="text-center mb-5">
+                <span class="text-primary fw-bold text-uppercase tracking-wide">Our Fleet</span>
+                <h2 class="display-6 fw-bold mt-2">Choose Your Perfect Ride</h2>
+                <div class="divider mx-auto mt-3 bg-primary" style="height: 3px; width: 60px;"></div>
+            </div>
+
+            <div class="row g-4">
+                <!-- Car Card 1: SUV -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card car-card border-0 shadow-sm h-100 rounded-4 overflow-hidden">
+                        <div class="img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?q=80&w=600&auto=format&fit=crop" class="card-img-top" alt="Premium SUV">
+                            <span class="badge bg-primary position-absolute top-0 end-0 m-3 px-3 py-2 rounded-pill">SUV</span>
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column">
+                            <h5 class="card-title fw-bold mb-1">Range Explorer</h5>
+                            <p class="text-muted small mb-3">Spacious & Powerful</p>
+                            <div class="d-flex justify-content-between mb-4 mt-auto">
+                                <div class="text-center">
+                                    <i class="bi bi-people-fill text-muted d-block"></i>
+                                    <small>5 Seats</small>
+                                </div>
+                                <div class="text-center">
+                                    <i class="bi bi-briefcase-fill text-muted d-block"></i>
+                                    <small>3 Bags</small>
+                                </div>
+                                <div class="text-center">
+                                    <i class="bi bi-fuel-pump-fill text-muted d-block"></i>
+                                    <small>Auto</small>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h4 class="mb-0 fw-bold text-primary">₹3,500<span class="fs-6 text-muted fw-normal">/day</span></h4>
+                                <button class="btn btn-outline-dark btn-sm rounded-pill px-3 fw-bold book-btn" data-car="Range Explorer">Book</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Car Card 2: Sedan -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card car-card border-0 shadow-sm h-100 rounded-4 overflow-hidden">
+                        <div class="img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?q=80&w=600&auto=format&fit=crop" class="card-img-top" alt="Executive Sedan">
+                            <span class="badge bg-primary position-absolute top-0 end-0 m-3 px-3 py-2 rounded-pill">Sedan</span>
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column">
+                            <h5 class="card-title fw-bold mb-1">Executive Saloon</h5>
+                            <p class="text-muted small mb-3">Comfort & Style</p>
+                            <div class="d-flex justify-content-between mb-4 mt-auto">
+                                <div class="text-center">
+                                    <i class="bi bi-people-fill text-muted d-block"></i>
+                                    <small>5 Seats</small>
+                                </div>
+                                <div class="text-center">
+                                    <i class="bi bi-briefcase-fill text-muted d-block"></i>
+                                    <small>2 Bags</small>
+                                </div>
+                                <div class="text-center">
+                                    <i class="bi bi-fuel-pump-fill text-muted d-block"></i>
+                                    <small>Auto</small>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h4 class="mb-0 fw-bold text-primary">₹2,800<span class="fs-6 text-muted fw-normal">/day</span></h4>
+                                <button class="btn btn-outline-dark btn-sm rounded-pill px-3 fw-bold book-btn" data-car="Executive Saloon">Book</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Car Card 3: Hatchback -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card car-card border-0 shadow-sm h-100 rounded-4 overflow-hidden">
+                        <div class="img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=600&auto=format&fit=crop" class="card-img-top" alt="Sporty Hatchback">
+                            <span class="badge bg-primary position-absolute top-0 end-0 m-3 px-3 py-2 rounded-pill">Hatchback</span>
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column">
+                            <h5 class="card-title fw-bold mb-1">City Compact</h5>
+                            <p class="text-muted small mb-3">Agile & Efficient</p>
+                            <div class="d-flex justify-content-between mb-4 mt-auto">
+                                <div class="text-center">
+                                    <i class="bi bi-people-fill text-muted d-block"></i>
+                                    <small>4 Seats</small>
+                                </div>
+                                <div class="text-center">
+                                    <i class="bi bi-briefcase-fill text-muted d-block"></i>
+                                    <small>1 Bag</small>
+                                </div>
+                                <div class="text-center">
+                                    <i class="bi bi-fuel-pump-fill text-muted d-block"></i>
+                                    <small>Manual</small>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h4 class="mb-0 fw-bold text-primary">₹1,500<span class="fs-6 text-muted fw-normal">/day</span></h4>
+                                <button class="btn btn-outline-dark btn-sm rounded-pill px-3 fw-bold book-btn" data-car="City Compact">Book</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Car Card 4: Luxury -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card car-card border-0 shadow-sm h-100 rounded-4 overflow-hidden">
+                        <div class="img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1503376760367-15182e3d0911?q=80&w=600&auto=format&fit=crop" class="card-img-top" alt="Ultra Luxury Car">
+                            <span class="badge bg-warning text-dark position-absolute top-0 end-0 m-3 px-3 py-2 rounded-pill fw-bold">Premium</span>
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column">
+                            <h5 class="card-title fw-bold mb-1">Prestige Phantom</h5>
+                            <p class="text-muted small mb-3">Ultimate Luxury</p>
+                            <div class="d-flex justify-content-between mb-4 mt-auto">
+                                <div class="text-center">
+                                    <i class="bi bi-people-fill text-muted d-block"></i>
+                                    <small>4 Seats</small>
+                                </div>
+                                <div class="text-center">
+                                    <i class="bi bi-briefcase-fill text-muted d-block"></i>
+                                    <small>2 Bags</small>
+                                </div>
+                                <div class="text-center">
+                                    <i class="bi bi-fuel-pump-fill text-muted d-block"></i>
+                                    <small>Auto</small>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h4 class="mb-0 fw-bold text-primary">₹12,000<span class="fs-6 text-muted fw-normal">/day</span></h4>
+                                <button class="btn btn-outline-dark btn-sm rounded-pill px-3 fw-bold book-btn" data-car="Prestige Phantom">Book</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offers CTA Section -->
+    <section id="offers" class="py-5 bg-dark text-white text-center position-relative offers-section">
+        <div class="container py-5 z-index-1 position-relative">
+            <i class="bi bi-tags-fill display-4 text-primary mb-3"></i>
+            <h2 class="display-5 fw-bold mb-3">Special Weekend Deals!</h2>
+            <p class="lead mb-5 mx-auto" style="max-width: 600px;">Unlock exclusive discounts and transparent pricing structures. We guarantee the best rates in the city with no hidden fees.</p>
+            <button id="viewOffersBtn" class="btn btn-primary btn-lg rounded-pill px-5 py-3 fw-bold shadow-lg interactive-btn">
+                <i class="bi bi-gift-fill me-2"></i> View Offers & Charges
+            </button>
+        </div>
+    </section>
+
+    <!-- Contact & Footer Section -->
+    <footer id="contact" class="bg-black text-light pt-5 pb-3">
+        <div class="container pt-4">
+            <div class="row g-4 mb-4">
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="text-white fw-bold mb-4"><i class="bi bi-car-front-fill text-primary me-2"></i>CityRide Rentals</h5>
+                    <p class="text-secondary pe-lg-4">Your trusted partner for premium and affordable car rentals across the city. Experience the joy of driving with our meticulously maintained fleet.</p>
+                    <div class="d-flex gap-3 mt-4">
+                        <a href="#" class="text-secondary hover-primary fs-5"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-secondary hover-primary fs-5"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#" class="text-secondary hover-primary fs-5"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h5 class="text-white fw-bold mb-4">Quick Links</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2"><a href="#home" class="text-secondary text-decoration-none hover-white">Home</a></li>
+                        <li class="mb-2"><a href="#cars" class="text-secondary text-decoration-none hover-white">Our Fleet</a></li>
+                        <li class="mb-2"><a href="#offers" class="text-secondary text-decoration-none hover-white">Offers</a></li>
+                        <li class="mb-2"><a href="#" class="text-secondary text-decoration-none hover-white">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="text-white fw-bold mb-4">Contact Info</h5>
+                    <ul class="list-unstyled text-secondary">
+                        <li class="mb-3 d-flex"><i class="bi bi-geo-alt-fill text-primary me-3 fs-5"></i> 123 Rental Avenue, Tech City Center, 400001</li>
+                        <li class="mb-3 d-flex"><i class="bi bi-telephone-fill text-primary me-3 fs-5"></i> +91 98765 43210</li>
+                        <li class="mb-3 d-flex"><i class="bi bi-envelope-fill text-primary me-3 fs-5"></i> support@cityride.com</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="text-white fw-bold mb-4">Newsletter</h5>
+                    <p class="text-secondary">Subscribe to get the latest offers and updates.</p>
+                    <form class="mt-3">
+                        <div class="input-group">
+                            <input type="email" class="form-control bg-dark border-secondary text-white" placeholder="Email address" required>
+                            <button class="btn btn-primary" type="button"><i class="bi bi-send-fill"></i></button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <hr class="border-secondary mt-5 mb-4">
+            <div class="text-center text-secondary small">
+                <p class="mb-0">&copy; 2026 CityRide Car Rentals. All Rights Reserved. Designed for WAD Project.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Offers Modal -->
+    <div class="modal fade" id="offersModal" tabindex="-1" aria-labelledby="offersModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow-lg">
+                <div class="modal-header bg-primary text-white border-0 rounded-top-4">
+                    <h5 class="modal-title fw-bold" id="offersModalLabel"><i class="bi bi-stars me-2"></i>Current Offers & Charges</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="alert alert-success bg-success-subtle border-0 rounded-3 mb-4">
+                        <h6 class="fw-bold text-success mb-1">Weekend Getaway Promo</h6>
+                        <p class="mb-0 small text-success-emphasis">Get 20% off on all SUV and Sedan bookings from Friday to Sunday! Use code: <strong>WEEKEND20</strong></p>
+                    </div>
+                    <h6 class="fw-bold mb-3 border-bottom pb-2">Base Charges (Per Day)</h6>
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                            Hatchback (City Compact) <span class="fw-bold">₹1,500</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                            Sedan (Executive Saloon) <span class="fw-bold">₹2,800</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                            SUV (Range Explorer) <span class="fw-bold">₹3,500</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                            Luxury (Prestige Phantom) <span class="fw-bold">₹12,000</span>
+                        </li>
+                    </ul>
+                    <div class="text-muted small">
+                        <p class="mb-1"><i class="bi bi-info-circle me-1"></i> Security deposit required for all bookings.</p>
+                        <p class="mb-0"><i class="bi bi-info-circle me-1"></i> Fuel charges are not included in base fare.</p>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pb-4 pt-0 justify-content-center">
+                    <button type="button" class="btn btn-dark rounded-pill px-4 fw-bold" data-bs-dismiss="modal">Got it!</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Alert Modal -->
+    <div class="modal fade" id="bookingModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content text-center p-4 border-0 rounded-4 shadow-lg">
+                <div class="mb-3">
+                    <i class="bi bi-check-circle-fill text-success display-4"></i>
+                </div>
+                <h5 class="fw-bold mb-2">Booking Initiated</h5>
+                <p class="text-muted small mb-4">You have selected <strong id="selectedCarName" class="text-dark"></strong>. Our team will contact you shortly to confirm the reservation.</p>
+                <button type="button" class="btn btn-primary rounded-pill w-100 fw-bold" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+</html>

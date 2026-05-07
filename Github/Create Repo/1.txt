@@ -1,0 +1,32 @@
+STEP 1: Create GitHub Account
+- Go to https://github.com
+- Sign up and create account
+
+STEP 2: Create New Repository
+- Click "New Repository"
+- Enter repository name
+- Click "Create Repository"
+
+STEP 3: Open Command Prompt / Terminal
+
+STEP 4: Navigate to Project Folder
+cd path_of_your_project
+
+STEP 5: Initialize Git
+git init
+
+STEP 6: Add Files
+git add .
+
+STEP 7: Commit Files
+git commit -m "Initial commit"
+
+STEP 8: Add Remote Repository
+git remote add origin https://github.com/your-username/repository-name.git
+
+STEP 9: Push Code to GitHub
+git branch -M main
+git push -u origin main
+
+OUTPUT:
+- Code successfully uploaded to GitHub repository

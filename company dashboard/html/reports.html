@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports - Minimalist Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap-grid.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div class="dashboard-container">
+    <aside class="sidebar" id="sidebar">
+      <a href="index.html" class="sidebar-brand">
+        <i class="bi bi-hexagon-fill"></i> Acme Corp
+      </a>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link"><i class="bi bi-grid-1x2"></i> Dashboard</a></li>
+        <li><a href="employees.html" class="nav-link"><i class="bi bi-people"></i> Employees</a></li>
+        <li><a href="projects.html" class="nav-link"><i class="bi bi-folder2-open"></i> Projects</a></li>
+        <li><a href="reports.html" class="nav-link active"><i class="bi bi-bar-chart"></i> Reports</a></li>
+        <li style="margin-top: 2rem;"><a href="settings.html" class="nav-link"><i class="bi bi-gear"></i> Settings</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <header class="header">
+        <button class="mobile-toggle" id="mobileToggle"><i class="bi bi-list"></i></button>
+        <div class="search-bar">
+          <i class="bi bi-search" style="color: var(--text-muted);"></i>
+          <input type="text" id="searchInput" placeholder="Search reports...">
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-primary d-none d-sm-inline-flex" id="addTaskBtn"><i class="bi bi-download"></i> Export</button>
+          <button class="icon-btn" title="Notifications"><i class="bi bi-bell"></i><span class="notification-badge"></span></button>
+          <img src="https://ui-avatars.com/api/?name=Jane+Doe&background=e0e7ff&color=4f46e5" alt="Profile" class="profile-avatar">
+        </div>
+      </header>
+
+      <div class="content-padding">
+        <h1 class="page-title">Analytics & Reports</h1>
+        <div class="card p-5 text-center">
+          <i class="bi bi-bar-chart mb-3" style="font-size: 3rem; color: var(--text-muted);"></i>
+          <h2 class="section-title">Reports Dashboard Coming Soon</h2>
+          <p class="text-muted">Detailed financial and performance charts will appear here.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="../script.js"></script>
+</body>
+</html>

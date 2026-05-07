@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar India Energy Portal</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center fw-bold" href="#">
+                <i class="fas fa-sun text-warning me-2 fs-3"></i> SolarIndia
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#offers">Offers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header / Banner Section -->
+    <header class="hero-section text-center text-light d-flex align-items-center">
+        <div class="container hero-content">
+            <h1 class="display-3 fw-bold mb-4 text-shadow">Powering India with the Sun</h1>
+            <p class="lead mb-5 text-shadow fs-4">Sustainable, Reliable, and Affordable Solar Energy Solutions for a Greener Tomorrow.</p>
+            <button class="btn btn-warning btn-lg fw-bold px-5 py-3 shadow hover-scale text-dark" id="viewOffersBtn">
+                <i class="fas fa-bolt me-2"></i> View Offers & Charges
+            </button>
+        </div>
+    </header>
+
+    <!-- Services Section -->
+    <section id="services" class="py-5 bg-light">
+        <div class="container py-4">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold text-success">Our Solar Services</h2>
+                <div class="divider mx-auto bg-warning mb-3"></div>
+                <p class="text-muted">Comprehensive renewable energy solutions tailored to your needs.</p>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Service 1: Residential -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 service-card shadow-sm border-0">
+                        <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Residential Solar">
+                        <div class="card-body text-center">
+                            <div class="icon-wrapper bg-success text-white mb-3 shadow">
+                                <i class="fas fa-home fs-4"></i>
+                            </div>
+                            <h5 class="card-title fw-bold text-success">Residential Solar</h5>
+                            <p class="card-text text-muted">Complete rooftop solar panel setup for homes to reduce electricity bills.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 2: Commercial -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 service-card shadow-sm border-0">
+                        <img src="https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Commercial Solar">
+                        <div class="card-body text-center">
+                            <div class="icon-wrapper bg-success text-white mb-3 shadow">
+                                <i class="fas fa-industry fs-4"></i>
+                            </div>
+                            <h5 class="card-title fw-bold text-success">Commercial Solar</h5>
+                            <p class="card-text text-muted">Large-scale solar installations for factories and businesses to boost sustainability.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 3: Installation -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 service-card shadow-sm border-0">
+                        <img src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Solar Installation">
+                        <div class="card-body text-center">
+                            <div class="icon-wrapper bg-success text-white mb-3 shadow">
+                                <i class="fas fa-tools fs-4"></i>
+                            </div>
+                            <h5 class="card-title fw-bold text-success">Expert Installation</h5>
+                            <p class="card-text text-muted">Professional, safe, and efficient installation by certified solar engineers.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 4: Maintenance -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 service-card shadow-sm border-0">
+                        <img src="https://images.unsplash.com/photo-1592833159155-c62df1b65634?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Solar Maintenance">
+                        <div class="card-body text-center">
+                            <div class="icon-wrapper bg-success text-white mb-3 shadow">
+                                <i class="fas fa-solar-panel fs-4"></i>
+                            </div>
+                            <h5 class="card-title fw-bold text-success">Maintenance & Repair</h5>
+                            <p class="card-text text-muted">Regular cleaning, inspections, and repairs to ensure maximum energy output.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offers & Charges Modal -->
+    <div class="modal fade" id="offersModal" tabindex="-1" aria-labelledby="offersModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header bg-success text-white border-0">
+                    <h5 class="modal-title fw-bold" id="offersModalLabel"><i class="fas fa-tags me-2"></i> Solar Packages & Pricing</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-4" id="modalOffersContainer">
+                        <!-- Content dynamically populated by script.js -->
+                    </div>
+                    <div class="alert alert-warning mt-4 mb-0 border-warning text-dark">
+                        <i class="fas fa-info-circle me-2"></i> Govt. Subsidies available! Contact us to check your eligibility for up to 40% off on residential setups.
+                    </div>
+                </div>
+                <div class="modal-footer border-0 bg-light">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-success fw-bold" id="requestQuoteBtn">Request a Quote</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-dark text-light py-4 text-center">
+        <div class="container">
+            <h4 class="fw-bold text-warning mb-3"><i class="fas fa-sun me-2"></i>SolarIndia Energy</h4>
+            <p class="mb-2">Empowering the nation with clean, green energy.</p>
+            <div class="mb-3">
+                <a href="#" class="text-light me-3 fs-5 hover-text-warning"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="text-light me-3 fs-5 hover-text-warning"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="text-light fs-5 hover-text-warning"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p class="small text-secondary mb-0">&copy; 2026 Solar India Energy Portal. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+</html>

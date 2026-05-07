@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore India Tourism</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">🇮🇳 Explore India</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#places">Places</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Carousel -->
+    <section id="home">
+        <div id="tourismCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#tourismCarousel" data-bs-slide-to="0" class="active"
+                    aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#tourismCarousel" data-bs-slide-to="1"
+                    aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#tourismCarousel" data-bs-slide-to="2"
+                    aria-label="Slide 3"></button>
+                <button type="button" data-bs-target="#tourismCarousel" data-bs-slide-to="3"
+                    aria-label="Slide 4"></button>
+            </div>
+            <div class="carousel-inner">
+                <!-- Slide 1 -->
+                <div class="carousel-item active" data-bs-interval="4000">
+                    <img src="images/taj_mahal.png" class="d-block w-100 hero-img" alt="Taj Mahal">
+                    <div class="carousel-caption d-none d-md-block bg-dark-overlay rounded">
+                        <h2 class="fw-bold text-white mb-2">The Majestic Taj Mahal</h2>
+                        <p class="fs-5 text-light">A timeless symbol of love in Agra.</p>
+                    </div>
+                </div>
+                <!-- Slide 2 -->
+                <div class="carousel-item" data-bs-interval="4000">
+                    <img src="images/goa_beaches.png" class="d-block w-100 hero-img" alt="Goa Beaches">
+                    <div class="carousel-caption d-none d-md-block bg-dark-overlay rounded">
+                        <h2 class="fw-bold text-white mb-2">Sunny Beaches of Goa</h2>
+                        <p class="fs-5 text-light">Experience the ultimate coastal retreat.</p>
+                    </div>
+                </div>
+                <!-- Slide 3 -->
+                <div class="carousel-item" data-bs-interval="4000">
+                    <img src="images/jaipur_city.png" class="d-block w-100 hero-img" alt="Jaipur City">
+                    <div class="carousel-caption d-none d-md-block bg-dark-overlay rounded">
+                        <h2 class="fw-bold text-white mb-2">Vibrant Jaipur City</h2>
+                        <p class="fs-5 text-light">Discover the royal heritage of the Pink City.</p>
+                    </div>
+                </div>
+                <!-- Slide 4 -->
+                <div class="carousel-item" data-bs-interval="4000">
+                    <img src="images/kerala_backwaters.png" class="d-block w-100 hero-img" alt="Kerala Backwaters">
+                    <div class="carousel-caption d-none d-md-block bg-dark-overlay rounded">
+                        <h2 class="fw-bold text-white mb-2">Tranquil Kerala Backwaters</h2>
+                        <p class="fs-5 text-light">Navigate the serene waters of God's Own Country.</p>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#tourismCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#tourismCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Places Section -->
+    <section id="places" class="py-5 bg-light">
+        <div class="container my-5">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold text-gradient">Discover Top Destinations</h2>
+                <p class="lead text-muted">Explore the diverse beauty and rich culture of India.</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Card 1 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card h-100 shadow-sm border-0 place-card">
+                        <img src="images/taj_mahal.png" class="card-img-top card-image" alt="Taj Mahal">
+                        <div class="card-body text-center">
+                            <h5 class="card-title fw-bold">Taj Mahal</h5>
+                            <p class="card-text text-muted small">One of the Seven Wonders of the World, an ivory-white
+                                marble mausoleum on the right bank of the river Yamuna in the Indian city of Agra.</p>
+                        </div>
+                        <div class="card-footer bg-white border-0 text-center pb-3">
+                            <button class="btn btn-primary rounded-pill px-4" data-bs-toggle="modal"
+                                data-bs-target="#tajMahalModal">Read More</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card h-100 shadow-sm border-0 place-card">
+                        <img src="images/goa_beaches.png" class="card-img-top card-image" alt="Goa Beaches">
+                        <div class="card-body text-center">
+                            <h5 class="card-title fw-bold">Goa Beaches</h5>
+                            <p class="card-text text-muted small">Famous for its pristine beaches, vibrant nightlife,
+                                and Portuguese heritage architecture, Goa is a top destination for relaxation.</p>
+                        </div>
+                        <div class="card-footer bg-white border-0 text-center pb-3">
+                            <button class="btn btn-primary rounded-pill px-4" data-bs-toggle="modal"
+                                data-bs-target="#goaBeachesModal">Read More</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card h-100 shadow-sm border-0 place-card">
+                        <img src="images/jaipur_city.png" class="card-img-top card-image" alt="Jaipur City">
+                        <div class="card-body text-center">
+                            <h5 class="card-title fw-bold">Jaipur City</h5>
+                            <p class="card-text text-muted small">Known as the 'Pink City', Jaipur is renowned for its
+                                fascinating monuments and colorful markets full of traditional crafts.</p>
+                        </div>
+                        <div class="card-footer bg-white border-0 text-center pb-3">
+                            <button class="btn btn-primary rounded-pill px-4" data-bs-toggle="modal"
+                                data-bs-target="#jaipurCityModal">Read More</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card h-100 shadow-sm border-0 place-card">
+                        <img src="images/kerala_backwaters.png" class="card-img-top card-image" alt="Kerala Backwaters">
+                        <div class="card-body text-center">
+                            <h5 class="card-title fw-bold">Kerala Backwaters</h5>
+                            <p class="card-text text-muted small">A network of brackish lagoons and lakes lying parallel
+                                to the Arabian Sea coast. Houseboat cruises are a major attraction.</p>
+                        </div>
+                        <div class="card-footer bg-white border-0 text-center pb-3">
+                            <button class="btn btn-primary rounded-pill px-4" data-bs-toggle="modal"
+                                data-bs-target="#keralaBackwatersModal">Read More</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-dark text-white py-4 mt-auto">
+        <div class="container text-center">
+            <h4 class="mb-3">Explore India Tourism</h4>
+            <p class="text-muted mb-2">Connecting you with the beauty of India.</p>
+            <div class="d-flex justify-content-center gap-3 mb-3">
+                <a href="#" class="text-white text-decoration-none">Facebook</a>
+                <a href="#" class="text-white text-decoration-none">Twitter</a>
+                <a href="#" class="text-white text-decoration-none">Instagram</a>
+            </div>
+            <p class="mb-0 text-secondary">&copy; 2026 Explore India Tourism. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <!-- Taj Mahal Modal -->
+    <div class="modal fade" id="tajMahalModal" tabindex="-1" aria-labelledby="tajMahalModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="tajMahalModalLabel">Taj Mahal, Agra</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="images/taj_mahal.png" class="img-fluid rounded mb-3" alt="Taj Mahal">
+                    <p><strong>History:</strong> Commissioned in 1632 by the Mughal emperor Shah Jahan to house the tomb
+                        of his favorite wife, Mumtaz Mahal.</p>
+                    <p><strong>Best Time to Visit:</strong> October to March.</p>
+                    <p><strong>Highlights:</strong> Intricate marble carvings, beautiful gardens, and stunning
+                        reflections in the Yamuna River.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Goa Beaches Modal -->
+    <div class="modal fade" id="goaBeachesModal" tabindex="-1" aria-labelledby="goaBeachesModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="goaBeachesModalLabel">Goa Beaches</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="images/goa_beaches.png" class="img-fluid rounded mb-3" alt="Goa Beaches">
+                    <p><strong>Vibe:</strong> From the vibrant party scenes in North Goa (Baga, Calangute) to the
+                        tranquil, pristine shores of South Goa (Palolem, Colva).</p>
+                    <p><strong>Best Time to Visit:</strong> November to February.</p>
+                    <p><strong>Highlights:</strong> Water sports, vibrant nightlife, Portuguese architecture, and
+                        delicious coastal seafood.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Jaipur City Modal -->
+    <div class="modal fade" id="jaipurCityModal" tabindex="-1" aria-labelledby="jaipurCityModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="jaipurCityModalLabel">Jaipur City</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="images/jaipur_city.png" class="img-fluid rounded mb-3" alt="Jaipur City">
+                    <p><strong>Heritage:</strong> Known as the Pink City due to the dominant color scheme of its
+                        buildings.</p>
+                    <p><strong>Best Time to Visit:</strong> October to March.</p>
+                    <p><strong>Highlights:</strong> Hawa Mahal, Amer Fort, City Palace, Jantar Mantar, and bustling
+                        bazaars famous for jewelry and textiles.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kerala Backwaters Modal -->
+    <div class="modal fade" id="keralaBackwatersModal" tabindex="-1" aria-labelledby="keralaBackwatersModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="keralaBackwatersModalLabel">Kerala Backwaters</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="images/kerala_backwaters.png" class="img-fluid rounded mb-3" alt="Kerala Backwaters">
+                    <p><strong>Experience:</strong> A tranquil network of interconnected canals, rivers, lakes, and
+                        inlets formed by more than 900 km of waterways.</p>
+                    <p><strong>Best Time to Visit:</strong> September to March.</p>
+                    <p><strong>Highlights:</strong> Traditional houseboat (Kettuvallam) cruises, lush green landscapes,
+                        Ayurveda treatments, and local Kerala cuisine.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

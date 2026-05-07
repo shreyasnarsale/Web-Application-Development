@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" role="img" aria-labelledby="title desc">
+  <title id="title">Sinhagad Fort Illustration</title>
+  <desc id="desc">Stylized illustration of Sinhagad Fort on a green hill.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dcfce7"/>
+      <stop offset="100%" stop-color="#bbf7d0"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="520" fill="url(#sky)"/>
+  <circle cx="720" cy="110" r="54" fill="#22c55e" opacity="0.18"/>
+  <path d="M110 410 C220 290, 320 250, 450 300 C560 340, 675 230, 790 270 L790 430 L110 430 Z" fill="#15803d"/>
+  <path d="M200 395 C300 320, 430 280, 560 305 C650 322, 730 290, 790 312 L790 430 L200 430 Z" fill="#16a34a" opacity="0.82"/>
+  <rect x="315" y="205" width="270" height="120" rx="16" fill="#166534"/>
+  <rect x="350" y="160" width="55" height="165" rx="12" fill="#22c55e"/>
+  <rect x="495" y="160" width="55" height="165" rx="12" fill="#22c55e"/>
+  <rect x="415" y="180" width="70" height="145" rx="12" fill="#34d399"/>
+  <path d="M420 145 L455 110 L490 145 Z" fill="#14532d"/>
+  <text x="50%" y="470" font-family="Arial, sans-serif" font-size="34" font-weight="700" text-anchor="middle" fill="#166534">Sinhagad Fort</text>
+</svg>

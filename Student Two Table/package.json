@@ -1,0 +1,21 @@
+{
+  "name": "student-two-table-wad",
+  "version": "1.0.0",
+  "description": "A static web page displaying student records in two tables using Node.js and Express.js",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "express",
+    "bootstrap",
+    "students",
+    "tables"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.22.1"
+  }
+}

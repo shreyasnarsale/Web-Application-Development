@@ -1,0 +1,91 @@
+/* Base Styles */
+body {
+    font-family: 'Outfit', sans-serif;
+    padding-top: 56px; /* Space for fixed navbar */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Typography Enhancements */
+.text-gradient {
+    background: linear-gradient(90deg, #ff9933, #138808);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Navbar */
+.navbar {
+    background-color: rgba(33, 37, 41, 0.95) !important;
+    backdrop-filter: blur(10px);
+}
+.navbar-brand {
+    font-size: 1.5rem;
+    letter-spacing: 0.5px;
+}
+.nav-link {
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+.nav-link:hover {
+    color: #ff9933 !important;
+}
+
+/* Carousel Adjustments */
+.hero-img {
+    height: 80vh;
+    object-fit: cover;
+    filter: brightness(0.85);
+}
+
+.bg-dark-overlay {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 20px;
+    backdrop-filter: blur(4px);
+    display: inline-block;
+    border-radius: 12px;
+}
+
+/* Cards Section */
+.place-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 15px;
+    overflow: hidden;
+}
+.place-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+}
+
+.card-image {
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.place-card:hover .card-image {
+    transform: scale(1.05);
+}
+
+/* Buttons */
+.btn-primary {
+    background: linear-gradient(45deg, #0d6efd, #0dcaf0);
+    border: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-primary:hover {
+    background: linear-gradient(45deg, #0b5ed7, #0bacce);
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(13, 110, 253, 0.3);
+}
+
+/* Footer */
+footer {
+    border-top: 3px solid #ff9933;
+}
+footer a {
+    transition: color 0.3s ease;
+}
+footer a:hover {
+    color: #ff9933 !important;
+}

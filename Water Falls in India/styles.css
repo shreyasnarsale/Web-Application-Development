@@ -1,0 +1,156 @@
+/* CSS Variables for Blue/Green Theme */
+:root {
+    --primary-color: #0d8a72; /* Deep Teal Green */
+    --secondary-color: #0b625b; /* Darker Teal */
+    --accent-color: #219ebc; /* Vibrant Blue */
+    --light-bg: #eaf4f4; /* Very Light Mint */
+    --dark-text: #1b263b; /* Navy Dark */
+    --light-text: #ffffff;
+    --card-hover-bg: #f8ffff;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--light-bg);
+    color: var(--dark-text);
+}
+
+/* Navbar Styling */
+.custom-navbar {
+    background-color: rgba(11, 98, 91, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.custom-navbar .navbar-brand {
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+}
+
+.custom-navbar .nav-link {
+    color: rgba(255, 255, 255, 0.8) !important;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.custom-navbar .nav-link:hover,
+.custom-navbar .nav-link.active {
+    color: #fff !important;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    height: 70vh;
+    background: linear-gradient(rgba(11, 98, 91, 0.7), rgba(33, 158, 188, 0.6)), url('images/jog_falls.png') center/cover no-repeat;
+    background-attachment: fixed;
+}
+
+.hero-content {
+    z-index: 2;
+    animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Custom Buttons */
+.custom-btn {
+    background-color: var(--primary-color);
+    border: none;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.custom-btn:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(13, 138, 114, 0.4);
+}
+
+/* Section Title */
+.section-title {
+    color: var(--secondary-color);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.title-underline {
+    height: 4px;
+    width: 60px;
+    background-color: var(--accent-color);
+    margin: 10px auto;
+    border-radius: 2px;
+}
+
+/* Card Styling */
+.waterfall-card {
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    background-color: #fff;
+}
+
+.waterfall-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15) !important;
+    background-color: var(--card-hover-bg);
+}
+
+.card-img-wrapper {
+    overflow: hidden;
+    height: 200px;
+}
+
+.card-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.waterfall-card:hover .card-img-wrapper img {
+    transform: scale(1.1);
+}
+
+.btn-reach {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    border-radius: 30px;
+    font-weight: 600;
+}
+
+.btn-reach:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #fff;
+}
+
+/* Modal Styling */
+.custom-modal .modal-header {
+    background-color: var(--primary-color);
+    color: #fff;
+    border-bottom: none;
+}
+
+.custom-modal .modal-body {
+    background-color: var(--light-bg);
+    color: var(--dark-text);
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.btn-close-white {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* Footer */
+.custom-footer {
+    background-color: var(--secondary-color);
+    border-top: 5px solid var(--accent-color);
+}
