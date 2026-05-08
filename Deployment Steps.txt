@@ -1,0 +1,299 @@
+# Step-by-Step Deployment of Existing Frontend & Backend Project on Render
+
+## STEP 1: Create Render Account
+
+1. Open:
+
+   [Render](https://render.com/?utm_source=chatgpt.com)
+
+2. Click:
+
+   * Get Started
+
+3. Login using:
+
+   * Google
+   * GitHub
+
+---
+
+# STEP 2: Install Required Software
+
+## Install Python
+
+Download from:
+
+[Python Downloads](https://www.python.org/downloads/?utm_source=chatgpt.com)
+
+During installation enable:
+
+```text id="k2m8x1"
+✓ Add Python to PATH
+```
+
+---
+
+## Install Git
+
+Download from:
+
+[Git Downloads](https://git-scm.com/downloads?utm_source=chatgpt.com)
+
+Install with default settings.
+
+---
+
+# STEP 3: Verify Installations
+
+Open Command Prompt:
+
+```bash id="n8q4v2"
+python --version
+git --version
+```
+
+---
+
+# STEP 4: Open Your Existing Project Folder
+
+Open CMD:
+
+```bash id="w5z7r1"
+cd path_of_your_project_folder
+```
+
+Example:
+
+```bash id="f3k9m6"
+cd D:\CloudProject
+```
+
+---
+
+# STEP 5: Install Required Packages
+
+Inside project folder run:
+
+```bash id="t6y2p4"
+pip install -r requirements.txt
+```
+
+If requirements.txt not available:
+
+```bash id="u9n3x7"
+pip install flask gunicorn flask-cors
+```
+
+Then create:
+
+```bash id="v2r8k5"
+pip freeze > requirements.txt
+```
+
+---
+
+# STEP 6: Create Procfile
+
+Inside backend folder create:
+
+```text id="j4m7p2"
+Procfile
+```
+
+Add correct start command according to your project.
+
+---
+
+# STEP 7: Test Project Locally
+
+Run backend:
+
+```bash id="q8x1v5"
+python app.py
+```
+
+OR
+
+```bash id="g5n2r9"
+python main.py
+```
+
+Check frontend in browser.
+
+---
+
+# STEP 8: Create GitHub Repository
+
+1. Open:
+
+   [GitHub](https://github.com/?utm_source=chatgpt.com)
+
+2. Click:
+
+   * New Repository
+
+3. Enter repository name.
+
+4. Click:
+
+   * Create Repository
+
+---
+
+# STEP 9: Upload Project to GitHub
+
+Inside project folder run:
+
+```bash id="z1m4q8"
+git init
+git add .
+git commit -m "First Commit"
+```
+
+Connect GitHub:
+
+```bash id="p7x2n6"
+git remote add origin YOUR_GITHUB_REPOSITORY_LINK
+git push -u origin master
+```
+
+---
+
+# STEP 10: Deploy Backend on Render
+
+1. Open Render Dashboard.
+2. Click:
+
+   * New +
+   * Web Service
+3. Connect GitHub account.
+4. Select backend repository.
+
+---
+
+# STEP 11: Configure Backend Deployment
+
+## Environment
+
+Select:
+
+```text id="h6v3k1"
+Python 3
+```
+
+---
+
+## Build Command
+
+```text id="d8n5x2"
+pip install -r requirements.txt
+```
+
+---
+
+## Start Command
+
+Example:
+
+```text id="k7p4r9"
+gunicorn app:app
+```
+
+OR
+
+```text id="m2x8v4"
+gunicorn main:app
+```
+
+---
+
+# STEP 12: Deploy Backend
+
+Click:
+
+```text id="n4z7q1"
+Create Web Service
+```
+
+Wait until deployment finishes.
+
+---
+
+# STEP 13: Copy Backend URL
+
+Example:
+
+```text id="t8v2m5"
+https://mybackend.onrender.com
+```
+
+Save this URL.
+
+---
+
+# STEP 14: Update Frontend Backend URL
+
+In your existing frontend project:
+
+* Replace localhost API URL
+* Add Render backend URL
+
+Save changes.
+
+---
+
+# STEP 15: Push Updated Changes to GitHub
+
+Run:
+
+```bash id="c9m1x4"
+git add .
+git commit -m "Updated Backend URL"
+git push
+```
+
+---
+
+# STEP 16: Deploy Frontend on Render
+
+1. Open Render Dashboard.
+2. Click:
+
+   * New +
+   * Static Site
+3. Connect frontend repository.
+
+---
+
+# STEP 17: Configure Frontend Deployment
+
+## Publish Directory
+
+Enter frontend folder name.
+
+Example:
+
+```text id="v3p8k2"
+frontend
+```
+
+Click:
+
+```text id="b7x4m9"
+Create Static Site
+```
+
+---
+
+# STEP 18: Open Live Application
+
+Render provides:
+
+* Frontend URL
+* Backend URL
+
+Open frontend URL in browser.
+
+Your cloud application is now live.
+
+---

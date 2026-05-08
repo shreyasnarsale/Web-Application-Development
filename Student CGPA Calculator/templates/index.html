@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+        content="Student CGPA Calculator – a PaaS-deployed web app to compute semester SGPA and overall CGPA with grade classification." />
+  <title>Student CGPA Calculator | PaaS Cloud Project</title>
+
+  <!-- Bootstrap 5 -->
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+
+<body>
+
+  <!-- ══════════════════ NAVBAR ══════════════════ -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top" id="mainNavbar">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+        <div class="brand-icon">
+          <i class="bi bi-mortarboard-fill"></i>
+        </div>
+        <div>
+          <span class="brand-title">CGPA</span>
+          <span class="brand-sub"> Calculator</span>
+        </div>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+              data-bs-target="#navMenu" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto gap-1">
+          <li class="nav-item">
+            <a class="nav-link" href="#calculator-section">
+              <i class="bi bi-calculator me-1"></i>Calculator
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#grade-table-section">
+              <i class="bi bi-table me-1"></i>Grade Table
+            </a>
+          </li>
+
+        </ul>
+        <span class="navbar-text ms-3 paas-badge">
+          <i class="bi bi-cloud-fill me-1"></i>PaaS Deployed
+        </span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══════════════════ HERO ══════════════════ -->
+  <header class="hero-section">
+    <div class="hero-bg-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+    <div class="container text-center position-relative">
+      <div class="hero-badge mb-3">
+        <i class="bi bi-cloud-check-fill me-2"></i>Cloud Computing Mini Project
+      </div>
+      <h1 class="hero-title">Student CGPA<br /><span class="gradient-text">Calculator</span></h1>
+      <p class="hero-subtitle">
+        Credit-weighted SGPA &amp; CGPA computation with automatic grade classification —
+        deployed on PaaS for anytime, anywhere access.
+      </p>
+      <div class="hero-stats d-flex justify-content-center gap-4 mt-4">
+        <div class="stat-pill"><i class="bi bi-journals me-1"></i>Multi-Semester</div>
+        <div class="stat-pill"><i class="bi bi-lightning-charge-fill me-1"></i>Instant Results</div>
+        <div class="stat-pill"><i class="bi bi-shield-check me-1"></i>Validated Inputs</div>
+      </div>
+      <a href="#calculator-section" class="btn btn-hero mt-5">
+        Start Calculating <i class="bi bi-arrow-down-circle ms-2"></i>
+      </a>
+    </div>
+  </header>
+
+  <!-- ══════════════════ ALERT BANNER ══════════════════ -->
+  <div id="alertBanner" class="alert-banner d-none" role="alert">
+    <i id="alertIcon" class="bi me-2"></i>
+    <span id="alertMsg"></span>
+    <button class="btn-close-alert" onclick="hideAlert()">
+      <i class="bi bi-x-lg"></i>
+    </button>
+  </div>
+
+  <!-- ══════════════════ MAIN CALCULATOR ══════════════════ -->
+  <section id="calculator-section" class="py-5">
+    <div class="container">
+
+      <div class="section-header text-center mb-5">
+        <span class="section-label">Step-by-Step</span>
+        <h2 class="section-title">CGPA Calculator</h2>
+        <p class="section-desc">Fill in your details, add semesters, enter grades and credits.</p>
+      </div>
+
+      <!-- ─── STEP 1 : Student Info ─── -->
+      <div class="card glass-card mb-4">
+        <div class="card-body p-4">
+          <h5 class="step-heading">
+            <span class="step-badge">1</span> Student Information
+          </h5>
+          <div class="row g-3 mt-1">
+            <div class="col-md-6">
+              <label for="studentName" class="form-label fw-500">
+                <i class="bi bi-person-fill me-1 text-primary"></i>Student Name <span class="required">*</span>
+              </label>
+              <input type="text" class="form-control custom-input" id="studentName"
+                     placeholder="e.g. Rahul Sharma" maxlength="80" required />
+              <div class="invalid-feedback" id="nameError">Please enter the student name.</div>
+            </div>
+            <div class="col-md-6">
+              <label for="rollNumber" class="form-label fw-500">
+                <i class="bi bi-card-text me-1 text-primary"></i>Roll / PRN Number <span class="required">*</span>
+              </label>
+              <input type="text" class="form-control custom-input" id="rollNumber"
+                     placeholder="e.g. 2021CS0042" maxlength="30" required />
+              <div class="invalid-feedback" id="rollError">Please enter the roll number.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── STEP 2 : Semesters ─── -->
+      <div class="card glass-card mb-4">
+        <div class="card-body p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="step-heading mb-0">
+              <span class="step-badge">2</span> Semesters &amp; Subjects
+            </h5>
+            <button class="btn btn-add-sem" id="addSemesterBtn" onclick="addSemester()">
+              <i class="bi bi-plus-circle-fill me-1"></i>Add Semester
+            </button>
+          </div>
+
+          <!-- Semester cards will be injected here by JavaScript -->
+          <div id="semestersContainer"></div>
+
+          <p class="text-muted small mt-2 mb-0">
+            <i class="bi bi-info-circle me-1"></i>
+            Add at least one semester. Each semester must have at least one subject.
+          </p>
+        </div>
+      </div>
+
+      <!-- ─── STEP 3 : Actions ─── -->
+      <div class="d-flex flex-wrap gap-3 justify-content-center mb-5">
+        <button class="btn btn-calculate" id="calculateBtn" onclick="handleCalculate()">
+          <i class="bi bi-calculator-fill me-2"></i>Calculate CGPA
+        </button>
+        <button class="btn btn-reset" id="resetBtn" onclick="resetAll()">
+          <i class="bi bi-arrow-counterclockwise me-2"></i>Reset / Clear
+        </button>
+      </div>
+
+      <!-- ─── RESULTS SECTION ─── -->
+      <div id="resultsSection" class="d-none">
+
+        <!-- CGPA Summary Card -->
+        <div class="result-summary-card mb-5" id="cgpaSummaryCard">
+          <div class="result-header">
+            <div>
+              <p class="result-student-name" id="resStudentName"></p>
+              <p class="result-roll" id="resRollNo"></p>
+            </div>
+            <div class="cgpa-circle-wrap">
+              <div class="cgpa-circle">
+                <div class="cgpa-value" id="resCGPA">—</div>
+                <div class="cgpa-label">CGPA</div>
+              </div>
+            </div>
+          </div>
+          <div class="result-meta row g-3 mt-3">
+            <div class="col-6 col-md-3">
+              <div class="meta-box">
+                <i class="bi bi-journals text-primary"></i>
+                <div class="meta-val" id="resSemesters">—</div>
+                <div class="meta-key">Semesters</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="meta-box">
+                <i class="bi bi-stack text-success"></i>
+                <div class="meta-val" id="resCredits">—</div>
+                <div class="meta-key">Total Credits</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="meta-box">
+                <i class="bi bi-graph-up text-warning"></i>
+                <div class="meta-val" id="resGP">—</div>
+                <div class="meta-key">Total GP</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="meta-box">
+                <i class="bi bi-award-fill text-danger"></i>
+                <div class="meta-val" id="resClassification">—</div>
+                <div class="meta-key">Grade</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Per-Semester Breakdown -->
+        <div class="section-header text-center mb-4">
+          <h4 class="section-title fs-4">Semester-wise Breakdown</h4>
+        </div>
+        <div id="semesterResults" class="row g-4 mb-5"></div>
+
+        <!-- Print / Download Buttons -->
+        <div class="text-center mb-5">
+          <button class="btn btn-outline-primary me-2" onclick="window.print()">
+            <i class="bi bi-printer-fill me-1"></i>Print Report
+          </button>
+          <button class="btn btn-outline-success" onclick="resetAll()">
+            <i class="bi bi-plus-circle me-1"></i>New Calculation
+          </button>
+        </div>
+      </div>
+
+    </div><!-- /container -->
+  </section>
+
+  <!-- ══════════════════ GRADE TABLE ══════════════════ -->
+  <section id="grade-table-section" class="py-5 alt-section">
+    <div class="container">
+      <div class="section-header text-center mb-5">
+        <span class="section-label">Reference</span>
+        <h2 class="section-title">Grade Point System</h2>
+        <p class="section-desc">10-point grading scale followed in most Indian universities.</p>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="card glass-card">
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table grade-table mb-0">
+                  <thead>
+                    <tr>
+                      <th>Grade</th>
+                      <th>Grade Point</th>
+                      <th>Performance</th>
+                      <th>Range (%)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><span class="grade-chip g-o">O</span></td><td>10</td><td>Outstanding</td><td>≥ 90</td></tr>
+                    <tr><td><span class="grade-chip g-aplus">A+</span></td><td>9</td><td>Excellent</td><td>80–89</td></tr>
+                    <tr><td><span class="grade-chip g-a">A</span></td><td>8</td><td>Very Good</td><td>70–79</td></tr>
+                    <tr><td><span class="grade-chip g-bplus">B+</span></td><td>7</td><td>Good</td><td>60–69</td></tr>
+                    <tr><td><span class="grade-chip g-b">B</span></td><td>6</td><td>Above Average</td><td>55–59</td></tr>
+                    <tr><td><span class="grade-chip g-c">C</span></td><td>5</td><td>Average</td><td>50–54</td></tr>
+                    <tr><td><span class="grade-chip g-d">D</span></td><td>4</td><td>Pass</td><td>45–49</td></tr>
+                    <tr><td><span class="grade-chip g-f">F</span></td><td>0</td><td>Fail</td><td>&lt; 45</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Classification Reference -->
+          <div class="card glass-card mt-4">
+            <div class="card-body">
+              <h6 class="fw-600 mb-3"><i class="bi bi-award me-2 text-primary"></i>CGPA Classification</h6>
+              <div class="row g-2">
+                <div class="col-sm-6"><div class="classif-pill outstanding"><i class="bi bi-trophy-fill me-1"></i>9.0 – 10.0 — Outstanding</div></div>
+                <div class="col-sm-6"><div class="classif-pill distinction"><i class="bi bi-star-fill me-1"></i>8.0 – 9.0 — Distinction</div></div>
+                <div class="col-sm-6"><div class="classif-pill first"><i class="bi bi-patch-check-fill me-1"></i>7.0 – 8.0 — First Class</div></div>
+                <div class="col-sm-6"><div class="classif-pill second"><i class="bi bi-check-circle-fill me-1"></i>6.0 – 7.0 — Second Class</div></div>
+                <div class="col-sm-6"><div class="classif-pill pass"><i class="bi bi-check-lg me-1"></i>5.0 – 6.0 — Pass</div></div>
+                <div class="col-sm-6"><div class="classif-pill fail"><i class="bi bi-x-circle-fill me-1"></i>&lt; 5.0 — Fail</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ══════════════════ FOOTER ══════════════════ -->
+  <footer class="site-footer">
+    <div class="container text-center">
+      <div class="footer-brand mb-2">
+        <i class="bi bi-mortarboard-fill me-2"></i>Student CGPA Calculator
+      </div>
+      <p class="footer-sub mb-2">
+        Cloud Computing Mini Project &nbsp;|&nbsp; Python Flask &nbsp;|&nbsp; PaaS Deployment
+      </p>
+      <p class="footer-copy">
+        &copy; 2024 &nbsp;·&nbsp; Built for academic purposes &nbsp;·&nbsp;
+        <i class="bi bi-cloud-fill me-1"></i>Hosted on PaaS
+      </p>
+    </div>
+  </footer>
+
+  <!-- ══════════════════ SCRIPTS ══════════════════ -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

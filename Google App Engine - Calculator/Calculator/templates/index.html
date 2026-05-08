@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloud Calculator Pro</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f2efe8;
+      --panel: #fffdf7;
+      --text: #212226;
+      --muted: #676b74;
+      --brand: #1d5b8f;
+      --brand-dark: #184d79;
+      --op: #ea8a3b;
+      --line: #ddd5c4;
+      --danger: #b7322c;
+      --ok: #1f7a4f;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 10%, #fff6e6 0, #fff6e6 18%, transparent 40%),
+        radial-gradient(circle at 88% 15%, #e8f2ff 0, #e8f2ff 20%, transparent 42%),
+        var(--bg);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      color: var(--text);
+      padding: 22px;
+    }
+
+    .layout {
+      max-width: 980px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .calculator {
+      width: 100%;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 14px 28px rgba(30, 36, 48, 0.12);
+      animation: rise 400ms ease;
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .calculator {
+      padding: 18px;
+    }
+
+    .title {
+      margin: 0;
+      font-size: 1.45rem;
+      letter-spacing: 0.2px;
+    }
+
+    .subtitle {
+      margin: 6px 0 12px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .screen {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: linear-gradient(180deg, #ffffff, #f8f4ea);
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .screen-expression {
+      min-height: 22px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      text-align: right;
+    }
+
+    .screen-result {
+      margin-top: 6px;
+      font-size: 1.8rem;
+      font-weight: 700;
+      text-align: right;
+      min-height: 38px;
+      word-break: break-all;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .key {
+      border: none;
+      border-radius: 12px;
+      padding: 14px 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 100ms ease, filter 160ms ease;
+      background: #f4f6fb;
+      color: var(--text);
+      border: 1px solid #e3e7f2;
+    }
+
+    .key.number {
+      background: #ffffff;
+    }
+
+    .key.operator {
+      background: #fff1e5;
+      color: #8f460e;
+      border-color: #f2c79d;
+    }
+
+    .key.action {
+      background: #eaf2fb;
+      color: var(--brand-dark);
+      border-color: #bfd5eb;
+    }
+
+    .key.equals {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+      grid-column: span 2;
+    }
+
+    .key:hover {
+      filter: brightness(0.98);
+    }
+
+    .key:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .message {
+      margin-top: 12px;
+      min-height: 24px;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .message.error {
+      color: var(--danger);
+    }
+
+    .message.success {
+      color: var(--ok);
+    }
+
+    @media (max-width: 860px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="layout">
+    <section class="calculator">
+      <h1 class="title">Cloud Calculator</h1>
+      <p class="subtitle">Use number and operator keys like a proper calculator.</p>
+
+      <div class="screen" aria-live="polite">
+        <div id="expression" class="screen-expression"></div>
+        <div id="result" class="screen-result">0</div>
+      </div>
+
+      <section class="keypad">
+        <button class="key action" type="button" data-action="clear">AC</button>
+        <button class="key action" type="button" data-action="backspace">DEL</button>
+        <button class="key operator" type="button" data-op="divide">/</button>
+        <button class="key operator" type="button" data-op="multiply">x</button>
+
+        <button class="key number" type="button" data-digit="7">7</button>
+        <button class="key number" type="button" data-digit="8">8</button>
+        <button class="key number" type="button" data-digit="9">9</button>
+        <button class="key operator" type="button" data-op="subtract">-</button>
+
+        <button class="key number" type="button" data-digit="4">4</button>
+        <button class="key number" type="button" data-digit="5">5</button>
+        <button class="key number" type="button" data-digit="6">6</button>
+        <button class="key operator" type="button" data-op="add">+</button>
+
+        <button class="key number" type="button" data-digit="1">1</button>
+        <button class="key number" type="button" data-digit="2">2</button>
+        <button class="key number" type="button" data-digit="3">3</button>
+        <button class="key action" type="button" data-action="negate">+/-</button>
+
+        <button class="key number" type="button" data-digit="0">0</button>
+        <button class="key number" type="button" data-digit=".">.</button>
+        <button class="key equals" type="button" data-action="equals">=</button>
+      </section>
+
+      <div id="message" class="message"></div>
+    </section>
+  </main>
+
+  <script>
+    const expressionEl = document.getElementById("expression");
+    const resultEl = document.getElementById("result");
+    const messageEl = document.getElementById("message");
+
+    let firstValue = "";
+    let secondValue = "";
+    let operation = "";
+    let showResultAsFirst = false;
+    let lastExpression = "";
+
+    const OP_SYMBOL = {
+      add: "+",
+      subtract: "-",
+      multiply: "x",
+      divide: "/",
+    };
+
+    function activeValue() {
+      return operation ? secondValue : firstValue;
+    }
+
+    function setActiveValue(next) {
+      if (operation) {
+        secondValue = next;
+      } else {
+        firstValue = next;
+      }
+    }
+
+    function updateDisplay() {
+      const shown = activeValue() || (operation ? firstValue : firstValue || "0");
+      resultEl.textContent = shown || "0";
+
+      if (showResultAsFirst && lastExpression && !operation && !secondValue) {
+        expressionEl.textContent = `${lastExpression} =`;
+        return;
+      }
+
+      const parts = [];
+      if (firstValue) {
+        parts.push(firstValue);
+      }
+      if (operation) {
+        parts.push(OP_SYMBOL[operation]);
+      }
+      if (secondValue) {
+        parts.push(secondValue);
+      }
+      expressionEl.textContent = parts.join(" ");
+    }
+
+    function setMessage(text, type) {
+      messageEl.textContent = text;
+      messageEl.className = `message ${type || ""}`.trim();
+    }
+
+    function appendDigit(digit) {
+      if (showResultAsFirst && !operation) {
+        firstValue = "";
+        showResultAsFirst = false;
+        lastExpression = "";
+      }
+      const current = activeValue();
+      if (digit === "." && current.includes(".")) {
+        return;
+      }
+      const next = current === "0" && digit !== "." ? digit : `${current}${digit}`;
+      setActiveValue(next || digit);
+      updateDisplay();
+    }
+
+    function chooseOperation(nextOp) {
+      if (!firstValue) {
+        setMessage("Enter a number first.", "error");
+        return;
+      }
+      operation = nextOp;
+      showResultAsFirst = false;
+      setMessage("", "");
+      updateDisplay();
+    }
+
+    function clearAll() {
+      firstValue = "";
+      secondValue = "";
+      operation = "";
+      showResultAsFirst = false;
+      lastExpression = "";
+      setMessage("Cleared.", "");
+      updateDisplay();
+    }
+
+    function backspace() {
+      const current = activeValue();
+      if (!current) {
+        return;
+      }
+      setActiveValue(current.slice(0, -1));
+      updateDisplay();
+    }
+
+    function negateActive() {
+      const current = activeValue();
+      if (!current) {
+        return;
+      }
+      setActiveValue(current.startsWith("-") ? current.slice(1) : `-${current}`);
+      updateDisplay();
+    }
+
+    function calculate() {
+      if (!firstValue || !operation || !secondValue) {
+        setMessage("Complete the full operation before pressing =.", "error");
+        return;
+      }
+
+      const num1 = Number(firstValue);
+      const num2 = Number(secondValue);
+      let result;
+
+      if (!Number.isFinite(num1) || !Number.isFinite(num2)) {
+        setMessage("Please enter valid numbers.", "error");
+        return;
+      }
+
+      if (operation === "add") {
+        result = num1 + num2;
+      } else if (operation === "subtract") {
+        result = num1 - num2;
+      } else if (operation === "multiply") {
+        result = num1 * num2;
+      } else {
+        if (num2 === 0) {
+          setMessage("Division by zero is not allowed.", "error");
+          return;
+        }
+        result = num1 / num2;
+      }
+
+      const finalResult = Number.isInteger(result)
+        ? String(result)
+        : String(Number(result.toFixed(10)));
+
+      lastExpression = `${firstValue} ${OP_SYMBOL[operation]} ${secondValue}`;
+      firstValue = finalResult;
+      secondValue = "";
+      operation = "";
+      showResultAsFirst = true;
+      updateDisplay();
+      setMessage(`Result: ${finalResult}`, "success");
+    }
+
+    document.querySelectorAll("[data-digit]").forEach((btn) => {
+      btn.addEventListener("click", () => appendDigit(btn.dataset.digit));
+    });
+
+    document.querySelectorAll("[data-op]").forEach((btn) => {
+      btn.addEventListener("click", () => chooseOperation(btn.dataset.op));
+    });
+
+    document.querySelector('[data-action="clear"]').addEventListener("click", clearAll);
+    document.querySelector('[data-action="backspace"]').addEventListener("click", backspace);
+    document.querySelector('[data-action="negate"]').addEventListener("click", negateActive);
+    document.querySelector('[data-action="equals"]').addEventListener("click", calculate);
+
+    updateDisplay();
+  </script>
+</body>
+</html>

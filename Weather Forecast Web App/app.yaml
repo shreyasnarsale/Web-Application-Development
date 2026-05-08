@@ -1,0 +1,7 @@
+runtime: python39
+entrypoint: gunicorn -b :$PORT app:app
+
+env_variables:
+  # Replace 'your_api_key_here' with your actual OpenWeatherMap API Key
+  # DO NOT COMMIT your real API key to public repositories
+  OPENWEATHER_API_KEY: "your_api_key_here"

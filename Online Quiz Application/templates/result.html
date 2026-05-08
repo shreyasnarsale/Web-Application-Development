@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block title %}Result{% endblock %}
+
+{% block content %}
+<section class="result-section py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-8 col-lg-6">
+
+        <div class="result-card text-center" id="resultCard">
+          <!-- Will be populated by JS -->
+          <div class="py-5">
+            <div class="spinner-border text-accent" role="status"></div>
+            <p class="mt-3 text-muted">Calculating your result…</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+const raw = sessionStorage.getItem("quizResult");
+
+if (!raw) {
+  // No result in storage — redirect to dashboard
+  window.location.href = "/dashboard";
+} else {
+  const data = JSON.parse(raw);
+  sessionStorage.removeItem("quizResult"); // Clear after reading
+
+  const { score, total, percentage, time_taken } = data;
+
+  /* Determine grade */
+  let grade, gradeClass, gradeIcon, gradeMsg;
+  if (percentage >= 80) {
+    grade = "Excellent!"; gradeClass = "grade-excellent";
+    gradeIcon = "bi-trophy-fill"; gradeMsg = "Outstanding performance! 🎉";
+  } else if (percentage >= 60) {
+    grade = "Good Job!"; gradeClass = "grade-good";
+    gradeIcon = "bi-award-fill"; gradeMsg = "Well done! Keep it up! 👍";
+  } else if (percentage >= 40) {
+    grade = "Average"; gradeClass = "grade-average";
+    gradeIcon = "bi-emoji-neutral-fill"; gradeMsg = "Room for improvement. Try again!";
+  } else {
+    grade = "Needs Work"; gradeClass = "grade-poor";
+    gradeIcon = "bi-emoji-frown-fill"; gradeMsg = "Don't give up! Practice more.";
+  }
+
+  /* Format time */
+  const mins = Math.floor(time_taken / 60);
+  const secs = time_taken % 60;
+  const timeStr = mins > 0
+    ? `${mins}m ${secs}s`
+    : `${secs}s`;
+
+  /* Render result */
+  document.getElementById("resultCard").innerHTML = `
+    <div class="result-badge ${gradeClass} mb-4">
+      <i class="bi ${gradeIcon} fs-1"></i>
+    </div>
+
+    <h2 class="result-grade ${gradeClass}-text mb-1">${grade}</h2>
+    <p class="result-msg text-muted mb-4">${gradeMsg}</p>
+
+    <!-- Circular Score -->
+    <div class="score-circle-wrap mb-4">
+      <svg class="score-circle" viewBox="0 0 120 120" width="160" height="160">
+        <circle cx="60" cy="60" r="52" fill="none" stroke="#1e293b" stroke-width="10"/>
+        <circle cx="60" cy="60" r="52" fill="none"
+                stroke="var(--accent)"
+                stroke-width="10"
+                stroke-dasharray="326.73"
+                stroke-dashoffset="${326.73 - (326.73 * percentage / 100)}"
+                stroke-linecap="round"
+                transform="rotate(-90 60 60)"
+                class="score-arc"/>
+      </svg>
+      <div class="score-circle-text">
+        <div class="score-pct">${percentage}%</div>
+        <div class="score-label">Score</div>
+      </div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="result-stats-grid mb-4">
+      <div class="result-stat">
+        <div class="rs-icon"><i class="bi bi-check-circle-fill text-success"></i></div>
+        <div class="rs-val">${score}</div>
+        <div class="rs-lbl">Correct</div>
+      </div>
+      <div class="result-stat">
+        <div class="rs-icon"><i class="bi bi-x-circle-fill text-danger"></i></div>
+        <div class="rs-val">${total - score}</div>
+        <div class="rs-lbl">Wrong</div>
+      </div>
+      <div class="result-stat">
+        <div class="rs-icon"><i class="bi bi-collection-fill text-accent"></i></div>
+        <div class="rs-val">${total}</div>
+        <div class="rs-lbl">Total Qs</div>
+      </div>
+      <div class="result-stat">
+        <div class="rs-icon"><i class="bi bi-clock-fill text-warning"></i></div>
+        <div class="rs-val">${timeStr}</div>
+        <div class="rs-lbl">Time Taken</div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="d-flex flex-wrap gap-3 justify-content-center mt-2">
+      <a href="/quiz" class="btn btn-accent px-4 fw-bold">
+        <i class="bi bi-arrow-clockwise me-2"></i>Retake Quiz
+      </a>
+      <a href="/leaderboard" class="btn btn-outline-secondary px-4">
+        <i class="bi bi-trophy me-2"></i>Leaderboard
+      </a>
+      <a href="/dashboard" class="btn btn-outline-secondary px-4">
+        <i class="bi bi-speedometer2 me-2"></i>Dashboard
+      </a>
+    </div>
+  `;
+
+  /* Animate the progress arc */
+  setTimeout(() => {
+    document.querySelector(".score-arc")?.style &&
+    (document.querySelector(".score-arc").style.transition = "stroke-dashoffset 1.5s ease");
+  }, 100);
+}
+</script>
+{% endblock %}

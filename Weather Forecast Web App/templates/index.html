@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecast Application</title>
+    <!-- Bootstrap CSS for responsive layout -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container d-flex flex-column align-items-center justify-content-center min-vh-100 py-4">
+        
+        <!-- Header -->
+        <div class="text-center text-white mb-4">
+            <h1 class="fw-bold"><i class="fa-solid fa-cloud-sun-rain me-2"></i>Weather Forecast</h1>
+            <p>Cloud Computing Mini Project</p>
+        </div>
+
+        <!-- Main Card -->
+        <div class="weather-card shadow-lg w-100" style="max-width: 800px;">
+            
+            <!-- Search Bar -->
+            <form id="searchForm" class="d-flex mb-4">
+                <input type="text" id="cityInput" class="form-control me-2 rounded-pill px-4" placeholder="Enter city name (e.g., London, Tokyo)" required>
+                <button type="submit" class="btn btn-primary rounded-pill px-4 fw-bold">
+                    <i class="fa-solid fa-magnifying-glass"></i> Search
+                </button>
+            </form>
+
+            <!-- Loading Spinner -->
+            <div id="loading" class="text-center d-none my-5">
+                <div class="spinner-border text-light" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="text-white mt-2">Fetching weather data...</p>
+            </div>
+
+            <!-- Error Message Alert -->
+            <div id="errorAlert" class="alert alert-danger d-none" role="alert">
+                <i class="fa-solid fa-triangle-exclamation me-2"></i><span id="errorMessage"></span>
+            </div>
+
+            <!-- Weather Information Section -->
+            <div id="weatherInfo" class="d-none">
+                
+                <!-- Current Weather -->
+                <div class="current-weather text-center text-white mb-5">
+                    <h2 id="cityName" class="display-5 fw-bold mb-0">City Name, Country</h2>
+                    <p id="currentDate" class="lead mb-3">Date and Time</p>
+                    
+                    <div class="d-flex justify-content-center align-items-center">
+                        <img id="currentIcon" src="" alt="Weather Icon" class="weather-icon-main me-3">
+                        <h1 id="currentTemp" class="display-1 fw-bold mb-0">--°C</h1>
+                    </div>
+                    <p id="currentDesc" class="fs-4 text-capitalize mt-2">Weather Description</p>
+                    
+                    <!-- Weather Details -->
+                    <div class="row mt-4 px-3">
+                        <div class="col-4 detail-box">
+                            <i class="fa-solid fa-droplet fs-3 mb-2 text-info"></i>
+                            <h5 class="mb-0">Humidity</h5>
+                            <p id="humidity" class="fs-5 fw-bold mb-0">--%</p>
+                        </div>
+                        <div class="col-4 detail-box">
+                            <i class="fa-solid fa-wind fs-3 mb-2 text-warning"></i>
+                            <h5 class="mb-0">Wind Speed</h5>
+                            <p id="windSpeed" class="fs-5 fw-bold mb-0">-- m/s</p>
+                        </div>
+                        <div class="col-4 detail-box">
+                            <i class="fa-solid fa-gauge-high fs-3 mb-2 text-danger"></i>
+                            <h5 class="mb-0">Pressure</h5>
+                            <p id="pressure" class="fs-5 fw-bold mb-0">-- hPa</p>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="text-white opacity-50 my-4">
+
+                <!-- 5-Day Forecast -->
+                <div class="forecast-section text-white">
+                    <h4 class="mb-4 text-center fw-bold">5-Day Forecast</h4>
+                    <div class="row g-3 justify-content-center" id="forecastContainer">
+                        <!-- Forecast items will be injected here via JavaScript -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
