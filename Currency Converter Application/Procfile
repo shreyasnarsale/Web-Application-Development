@@ -1,0 +1,12 @@
+# ============================================================
+# Procfile — Heroku / Render Deployment Configuration
+# Currency Converter Application
+# ============================================================
+# This file tells the PaaS platform how to start the app.
+# Gunicorn is a production-grade WSGI HTTP server for Python.
+#
+# Format:  <process_type>: <command>
+# 'web'  = a process that receives web traffic
+# ============================================================
+
+web: gunicorn app:app

@@ -1,0 +1,149 @@
+GOOGLE APP ENGINE INSTALLATION AND DEPLOYMENT STEPS
+
+Step 1: Install Python
+1. Open browser
+2. Visit:
+https://www.python.org/downloads/
+
+3. Download latest Python version
+4. Run installer
+5. Enable:
+   [✓] Add Python to PATH
+6. Click Install Now
+
+--------------------------------------------------
+
+Step 2: Verify Python Installation
+
+Open Command Prompt and run:
+
+python --version
+
+--------------------------------------------------
+
+Step 3: Install Google Cloud SDK
+
+Visit:
+https://cloud.google.com/sdk/docs/install
+
+1. Download Windows installer
+2. Run installer
+3. Keep default settings
+4. Finish installation
+
+--------------------------------------------------
+
+Step 4: Restart Command Prompt
+
+Close CMD and reopen it.
+
+--------------------------------------------------
+
+Step 5: Initialize Google Cloud SDK
+
+Run:
+
+gcloud init
+
+Then:
+1. Login with Google account
+2. Select your Google Cloud project
+3. Complete configuration
+
+--------------------------------------------------
+
+Step 6: Open Project Folder
+
+Run:
+
+cd path_of_your_project_folder
+
+Example:
+
+cd D:\CloudProject
+
+--------------------------------------------------
+
+Step 7: Install Required Packages
+
+Run:
+
+pip install flask gunicorn
+
+--------------------------------------------------
+
+Step 8: Create requirements.txt File
+
+Run:
+
+pip freeze > requirements.txt
+
+--------------------------------------------------
+
+Step 9: Create app.yaml File
+
+Create file:
+app.yaml
+
+Add:
+
+runtime: python311
+entrypoint: gunicorn -b :$PORT app:app
+
+NOTE:
+If your file name is main.py then use:
+
+runtime: python311
+entrypoint: gunicorn -b :$PORT main:app
+
+--------------------------------------------------
+
+Step 10: Run Application Locally
+
+If file name is app.py:
+
+python app.py
+
+If file name is main.py:
+
+python main.py
+
+--------------------------------------------------
+
+Step 11: Deploy Application on Google App Engine
+
+Run:
+
+gcloud app deploy
+
+Type:
+
+Y
+
+Wait for deployment.
+
+--------------------------------------------------
+
+Step 12: Open Live Website
+
+Run:
+
+gcloud app browse
+
+--------------------------------------------------
+
+Useful Commands
+
+gcloud init
+gcloud app deploy
+gcloud app browse
+gcloud --version
+python --version
+pip freeze > requirements.txt
+
+--------------------------------------------------
+
+Conclusion
+
+Google App Engine is a Platform as a Service (PaaS) provided by Google Cloud Platform.
+It helps developers deploy web applications easily without managing servers.

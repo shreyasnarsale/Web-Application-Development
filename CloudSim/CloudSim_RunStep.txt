@@ -1,0 +1,65 @@
+CLOUDSIM PRACTICAL – STEP BY STEP EXECUTION GUIDE
+
+1. Install Required Software
+
+* Install Java JDK 8
+* Install Eclipse IDE
+
+2. Download CloudSim
+
+* Download CloudSim toolkit (zip file)
+* Extract the folder
+
+3. Create Project in Eclipse
+
+* Open Eclipse IDE
+* Click File → New → Java Project
+* Name the project: CloudSimProject
+* Click Finish
+
+4. Add CloudSim Libraries
+
+* Right click project → Build Path → Configure Build Path
+* Go to Libraries tab
+* Click “Add External JARs”
+* Select all .jar files from:
+  CloudSim/lib/
+* Also add main cloudsim jar file (e.g. cloudsim-3.0.3.jar)
+* Click Apply and Close
+
+5. Create Package
+
+* Right click src → New → Package
+* Name: org.cloudbus.cloudsim.examples
+
+6. Add Java File
+
+* Right click package → New → Class
+* Name: CloudSimExample7
+* Paste the full code
+
+7. Verify Code
+
+* Ensure no red errors
+* If errors exist → check JAR files again
+
+8. Run the Program
+
+* Right click CloudSimExample7.java
+* Click Run As → Java Application
+
+9. Expected Output
+
+* Console will display:
+  Starting CloudSimExample7...
+  Cloudlet execution results
+  SUCCESS status for tasks
+
+10. If Error Occurs
+
+* Check:
+  a) JAR files added correctly
+  b) Package name matches folder
+  c) Using Java JDK 8
+  d) Project → Clean → Run again
+

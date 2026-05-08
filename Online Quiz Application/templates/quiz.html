@@ -1,0 +1,261 @@
+{% extends "base.html" %}
+{% block title %}Quiz{% endblock %}
+
+{% block extra_head %}
+<!-- Prevent caching so back-button doesn't re-show quiz -->
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+{% endblock %}
+
+{% block content %}
+<section class="quiz-section py-4">
+  <div class="container">
+
+    <!-- Quiz Header -->
+    <div class="quiz-header mb-4">
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+        <div>
+          <h2 class="quiz-page-title mb-1">
+            <i class="bi bi-lightning-charge-fill text-accent me-2"></i>QuizCloud
+          </h2>
+          <p class="text-muted mb-0" id="categoryLabel">Multiple Choice Quiz</p>
+        </div>
+        <!-- Timer -->
+        <div class="timer-box" id="timerBox">
+          <i class="bi bi-clock-fill me-2 text-accent"></i>
+          <span id="timerDisplay">10:00</span>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="quiz-progress mt-3">
+        <div class="d-flex justify-content-between align-items-center mb-1">
+          <small class="text-muted">Question <span id="currentQ">1</span> of {{ total }}</small>
+          <small class="text-muted"><span id="answeredCount">0</span> answered</small>
+        </div>
+        <div class="progress" style="height:6px;">
+          <div class="progress-bar bg-accent" id="quizProgressBar"
+               style="width:0%; transition:width 0.3s ease;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Question Cards -->
+    <div id="questionContainer">
+      {% for q in questions %}
+      <div class="question-slide {% if not loop.first %}d-none{% endif %}"
+           data-qindex="{{ loop.index0 }}"
+           data-qid="{{ q.id }}">
+        <div class="glass-card question-card">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="badge bg-accent px-3 py-2">Q{{ loop.index }}</span>
+            <span class="badge bg-secondary px-3 py-2">{{ q.category }}</span>
+          </div>
+          <h5 class="question-text mb-4">{{ q.question_text }}</h5>
+
+          <div class="options-grid">
+            {% for opt_key, opt_label in [('A', q.option_a), ('B', q.option_b),
+                                           ('C', q.option_c), ('D', q.option_d)] %}
+            <div class="option-item" id="opt-{{ loop.index0 }}-{{ opt_key }}"
+                 data-option="{{ opt_key }}" data-qid="{{ q.id }}"
+                 onclick="selectOption(this)">
+              <span class="option-letter">{{ opt_key }}</span>
+              <span class="option-text">{{ opt_label }}</span>
+              <span class="option-check"><i class="bi bi-check-circle-fill"></i></span>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="d-flex justify-content-between align-items-center mt-3">
+          {% if not loop.first %}
+          <button class="btn btn-outline-secondary px-4" onclick="navigateQ({{ loop.index0 - 1 }})">
+            <i class="bi bi-chevron-left me-1"></i>Previous
+          </button>
+          {% else %}
+          <div></div>
+          {% endif %}
+
+          {% if not loop.last %}
+          <button class="btn btn-accent px-4" onclick="navigateQ({{ loop.index0 + 1 }})">
+            Next<i class="bi bi-chevron-right ms-1"></i>
+          </button>
+          {% else %}
+          <button class="btn btn-success px-4 fw-bold" id="submitQuizBtn"
+                  onclick="submitQuiz()">
+            <i class="bi bi-send-fill me-2"></i>Submit Quiz
+          </button>
+          {% endif %}
+        </div>
+      </div><!-- /question-slide -->
+      {% endfor %}
+    </div><!-- /questionContainer -->
+
+    <!-- Quick Nav (question dots) -->
+    <div class="quick-nav mt-4">
+      <p class="text-muted small mb-2">Quick Navigation:</p>
+      <div class="d-flex flex-wrap gap-2" id="quickNavDots">
+        {% for q in questions %}
+        <button class="qnav-dot {% if loop.first %}active{% endif %}"
+                id="dot-{{ loop.index0 }}"
+                onclick="navigateQ({{ loop.index0 }})">
+          {{ loop.index }}
+        </button>
+        {% endfor %}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Submit Confirmation Modal -->
+<div class="modal fade" id="submitModal" tabindex="-1" aria-labelledby="submitModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content bg-dark border-secondary">
+      <div class="modal-header border-secondary">
+        <h5 class="modal-title" id="submitModalLabel">
+          <i class="bi bi-send-fill text-accent me-2"></i>Submit Quiz?
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p>You have answered <strong id="modalAnswered">0</strong> out of
+           <strong>{{ total }}</strong> questions.</p>
+        <p class="text-muted small mb-0">Unanswered questions will be marked as incorrect.</p>
+      </div>
+      <div class="modal-footer border-secondary">
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">
+          <i class="bi bi-arrow-left me-1"></i>Continue Quiz
+        </button>
+        <button class="btn btn-success" id="confirmSubmitBtn" onclick="confirmSubmit()">
+          <i class="bi bi-check-lg me-1"></i>Yes, Submit
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+// ── Quiz State ────────────────────────────────────────────
+const TOTAL        = {{ total }};
+const TIMER_SECS   = 600;             // 10 minutes
+let   currentIdx   = 0;
+let   answers      = {};              // { qid: "A"/"B"/"C"/"D" }
+let   timeLeft     = TIMER_SECS;
+let   timerInterval;
+let   submitted    = false;
+let   startTime    = Date.now();
+
+// ── Timer ──────────────────────────────────────────────────
+function startTimer() {
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    updateTimerDisplay();
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      autoSubmit();
+    }
+    // Turn red in last 60 seconds
+    if (timeLeft <= 60) {
+      document.getElementById("timerBox").classList.add("timer-danger");
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(timeLeft / 60).toString().padStart(2, "0");
+  const s = (timeLeft % 60).toString().padStart(2, "0");
+  document.getElementById("timerDisplay").textContent = `${m}:${s}`;
+}
+
+// ── Navigation ─────────────────────────────────────────────
+function navigateQ(idx) {
+  document.querySelectorAll(".question-slide").forEach(s => s.classList.add("d-none"));
+  document.querySelectorAll(".qnav-dot").forEach(d => d.classList.remove("active"));
+
+  document.querySelector(`.question-slide[data-qindex="${idx}"]`).classList.remove("d-none");
+  document.getElementById(`dot-${idx}`).classList.add("active");
+  currentIdx = idx;
+  document.getElementById("currentQ").textContent = idx + 1;
+}
+
+// ── Option Selection ───────────────────────────────────────
+function selectOption(el) {
+  const qid    = el.dataset.qid;
+  const option = el.dataset.option;
+  const slide  = el.closest(".question-slide");
+
+  // Clear previous selection in this question
+  slide.querySelectorAll(".option-item").forEach(o => o.classList.remove("selected"));
+
+  el.classList.add("selected");
+  answers[qid] = option;
+
+  // Update dot colour
+  const idx = parseInt(slide.dataset.qindex);
+  document.getElementById(`dot-${idx}`).classList.add("answered");
+
+  updateProgress();
+}
+
+function updateProgress() {
+  const answered = Object.keys(answers).length;
+  document.getElementById("answeredCount").textContent = answered;
+  const pct = (answered / TOTAL) * 100;
+  document.getElementById("quizProgressBar").style.width = pct + "%";
+}
+
+// ── Submit ──────────────────────────────────────────────────
+function submitQuiz() {
+  if (submitted) return;
+  document.getElementById("modalAnswered").textContent = Object.keys(answers).length;
+  new bootstrap.Modal(document.getElementById("submitModal")).show();
+}
+
+function autoSubmit() {
+  if (submitted) return;
+  submitted = true;
+  sendResults();
+}
+
+function confirmSubmit() {
+  if (submitted) return;
+  submitted = true;
+  clearInterval(timerInterval);
+  const modal = bootstrap.Modal.getInstance(document.getElementById("submitModal"));
+  if (modal) modal.hide();
+
+  // Show loading state
+  const btn = document.getElementById("confirmSubmitBtn");
+  if (btn) btn.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span>Submitting…`;
+
+  sendResults();
+}
+
+function sendResults() {
+  const timeTaken = TIMER_SECS - timeLeft;
+  fetch("/submit", {
+    method:  "POST",
+    headers: { "Content-Type": "application/json" },
+    body:    JSON.stringify({ answers: answers, time_taken: timeTaken })
+  })
+  .then(r => r.json())
+  .then(data => {
+    // Store in sessionStorage for result page
+    sessionStorage.setItem("quizResult", JSON.stringify(data));
+    window.location.href = "/result";
+  })
+  .catch(err => {
+    alert("Error submitting quiz. Please try again.");
+    submitted = false;
+  });
+}
+
+// ── Init ────────────────────────────────────────────────────
+startTimer();
+updateProgress();
+</script>
+{% endblock %}

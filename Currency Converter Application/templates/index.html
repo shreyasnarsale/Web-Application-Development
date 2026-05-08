@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- =====================================================
+       Currency Converter Application - Frontend
+       Cloud Computing Mini Project using PaaS
+       ===================================================== -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Real-time Currency Converter App built with Python Flask and deployed on PaaS platform. Convert currencies instantly with live exchange rates." />
+  <title>Currency Converter | Cloud Computing Project</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+
+<body>
+
+  <!-- ====================================================
+       NAVBAR
+       ==================================================== -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top glass-nav">
+    <div class="container">
+      <!-- Brand Logo -->
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+        <div class="brand-icon">
+          <i class="bi bi-currency-exchange"></i>
+        </div>
+        <div>
+          <span class="brand-title">CurrencyX</span>
+          <span class="brand-badge">PaaS</span>
+        </div>
+      </a>
+
+      <!-- Navbar Toggle for Mobile -->
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Navbar Links -->
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-center gap-1">
+          <li class="nav-item">
+            <a class="nav-link" href="#converter-section">
+              <i class="bi bi-arrow-left-right me-1"></i>Converter
+            </a>
+          </li>
+
+          <li class="nav-item ms-2">
+            <span class="status-pill">
+              <span class="status-dot"></span> Live Rates
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ====================================================
+       HERO SECTION
+       ==================================================== -->
+  <section class="hero-section">
+    <!-- Animated Background Orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="container text-center hero-content">
+      <div class="hero-badge animate-fade-up">
+        <i class="bi bi-cloud-fill me-2"></i>Cloud Computing — PaaS Project
+      </div>
+      <h1 class="hero-title animate-fade-up">
+        Real-Time <span class="gradient-text">Currency</span><br />Converter
+      </h1>
+      <p class="hero-subtitle animate-fade-up">
+        Instantly convert between 28+ world currencies using live exchange rates.<br />
+        Built with Python Flask &amp; deployed on a PaaS cloud platform.
+      </p>
+
+      <!-- Stats Row -->
+      <div class="stats-row animate-fade-up">
+        <div class="stat-item">
+          <div class="stat-number">28+</div>
+          <div class="stat-label">Currencies</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-number">Live</div>
+          <div class="stat-label">Exchange Rates</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-number">PaaS</div>
+          <div class="stat-label">Cloud Hosted</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       MAIN CONVERTER SECTION
+       ==================================================== -->
+  <section id="converter-section" class="converter-section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8 col-xl-7">
+
+          <!-- ---- Converter Card ---- -->
+          <div class="converter-card animate-slide-up">
+
+            <!-- Card Header -->
+            <div class="card-header-custom">
+              <div class="d-flex align-items-center gap-3">
+                <div class="header-icon">
+                  <i class="bi bi-arrow-left-right"></i>
+                </div>
+                <div>
+                  <h2 class="card-title-main">Currency Converter</h2>
+                  <p class="card-subtitle-main">Enter amount and select currencies below</p>
+                </div>
+              </div>
+              <!-- Refresh Rate Info -->
+              <div class="rate-info">
+                <i class="bi bi-clock-history me-1"></i>
+                <span id="lastUpdated">Rates update on each query</span>
+              </div>
+            </div>
+
+            <!-- Converter Form -->
+            <form id="converterForm" novalidate>
+
+              <!-- Amount Input -->
+              <div class="form-group-custom mb-4">
+                <label class="form-label-custom" for="amount">
+                  <i class="bi bi-cash-coin me-2"></i>Amount
+                </label>
+                <div class="input-wrapper">
+                  <span class="input-prefix">
+                    <i class="bi bi-123"></i>
+                  </span>
+                  <input
+                    type="number"
+                    id="amount"
+                    name="amount"
+                    class="form-control custom-input"
+                    placeholder="Enter amount (e.g. 1000)"
+                    min="0.01"
+                    step="any"
+                    required
+                  />
+                </div>
+                <div class="invalid-feedback-custom" id="amountError"></div>
+              </div>
+
+              <!-- Currency Selectors Row -->
+              <div class="row g-3 mb-4 align-items-end">
+
+                <!-- From Currency -->
+                <div class="col-md-5">
+                  <div class="form-group-custom">
+                    <label class="form-label-custom" for="from_currency">
+                      <i class="bi bi-box-arrow-up-right me-2"></i>From Currency
+                    </label>
+                    <div class="input-wrapper">
+                      <span class="input-prefix">
+                        <i class="bi bi-globe2"></i>
+                      </span>
+                      <select id="from_currency" name="from_currency" class="form-select custom-select" required>
+                        <option value="">-- Select --</option>
+                        {% for code, name in currencies.items() %}
+                        <option value="{{ code }}" {% if code == 'USD' %}selected{% endif %}>
+                          {{ code }} — {{ name }}
+                        </option>
+                        {% endfor %}
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Swap Button (center column) -->
+                <div class="col-md-2 text-center">
+                  <button
+                    type="button"
+                    id="swapBtn"
+                    class="swap-btn"
+                    title="Swap currencies"
+                    aria-label="Swap currencies"
+                  >
+                    <i class="bi bi-arrow-left-right"></i>
+                  </button>
+                </div>
+
+                <!-- To Currency -->
+                <div class="col-md-5">
+                  <div class="form-group-custom">
+                    <label class="form-label-custom" for="to_currency">
+                      <i class="bi bi-box-arrow-in-down-right me-2"></i>To Currency
+                    </label>
+                    <div class="input-wrapper">
+                      <span class="input-prefix">
+                        <i class="bi bi-globe2"></i>
+                      </span>
+                      <select id="to_currency" name="to_currency" class="form-select custom-select" required>
+                        <option value="">-- Select --</option>
+                        {% for code, name in currencies.items() %}
+                        <option value="{{ code }}" {% if code == 'INR' %}selected{% endif %}>
+                          {{ code }} — {{ name }}
+                        </option>
+                        {% endfor %}
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Convert Button -->
+              <button type="submit" id="convertBtn" class="convert-btn w-100">
+                <span id="btnText">
+                  <i class="bi bi-lightning-fill me-2"></i>Convert Now
+                </span>
+                <span id="btnLoader" class="d-none">
+                  <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                  Fetching Live Rates...
+                </span>
+              </button>
+
+            </form>
+
+            <!-- ---- Result Display ---- -->
+            <div id="resultSection" class="result-section d-none">
+              <!-- Success Result -->
+              <div id="resultSuccess" class="result-card result-success d-none">
+                <div class="result-header">
+                  <div class="result-badge">
+                    <i class="bi bi-check-circle-fill me-2"></i>Conversion Result
+                  </div>
+                  <div class="result-timestamp" id="resultTime"></div>
+                </div>
+
+                <div class="result-body">
+                  <!-- Input Amount -->
+                  <div class="amount-row from-amount">
+                    <span class="amount-label" id="fromLabel">Amount</span>
+                    <span class="amount-value" id="fromAmount">—</span>
+                  </div>
+
+                  <!-- Arrow Divider -->
+                  <div class="conversion-arrow">
+                    <div class="arrow-line"></div>
+                    <div class="arrow-icon">
+                      <i class="bi bi-arrow-down-circle-fill"></i>
+                    </div>
+                    <div class="arrow-line"></div>
+                  </div>
+
+                  <!-- Converted Amount (highlighted) -->
+                  <div class="amount-row to-amount">
+                    <span class="amount-label" id="toLabel">Converted</span>
+                    <span class="amount-value converted-highlight" id="toAmount">—</span>
+                  </div>
+                </div>
+
+                <!-- Exchange Rate Footer -->
+                <div class="result-footer">
+                  <i class="bi bi-graph-up-arrow me-2"></i>
+                  <span id="rateText">1 USD = — INR</span>
+                  <span class="live-badge ms-2">
+                    <i class="bi bi-broadcast me-1"></i>Live
+                  </span>
+                </div>
+              </div>
+
+              <!-- Error Result -->
+              <div id="resultError" class="result-card result-error d-none">
+                <div class="error-icon">
+                  <i class="bi bi-exclamation-triangle-fill"></i>
+                </div>
+                <div class="error-title">Conversion Failed</div>
+                <div class="error-message" id="errorMessage">An error occurred.</div>
+                <button type="button" class="btn-retry" onclick="resetForm()">
+                  <i class="bi bi-arrow-counterclockwise me-2"></i>Try Again
+                </button>
+              </div>
+            </div>
+            <!-- End Result Section -->
+
+          </div>
+          <!-- End Converter Card -->
+
+          <!-- Popular Conversions Quick Links -->
+          <div class="quick-links animate-slide-up">
+            <p class="quick-links-title">
+              <i class="bi bi-lightning me-2"></i>Quick Convert
+            </p>
+            <div class="d-flex flex-wrap gap-2 justify-content-center">
+              <button class="quick-btn" data-from="USD" data-to="INR">USD → INR</button>
+              <button class="quick-btn" data-from="EUR" data-to="INR">EUR → INR</button>
+              <button class="quick-btn" data-from="GBP" data-to="INR">GBP → INR</button>
+              <button class="quick-btn" data-from="USD" data-to="EUR">USD → EUR</button>
+              <button class="quick-btn" data-from="AED" data-to="INR">AED → INR</button>
+              <button class="quick-btn" data-from="INR" data-to="USD">INR → USD</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ====================================================
+       FOOTER
+       ==================================================== -->
+  <footer class="app-footer">
+    <div class="container text-center">
+      <p class="footer-text">
+        <i class="bi bi-cloud-fill me-2"></i>
+        <strong>Currency Converter — Cloud Computing Mini Project</strong>
+      </p>
+      <p class="footer-sub">
+        Built with <i class="bi bi-heart-fill text-danger mx-1"></i> using Python Flask &bull; Deployed on PaaS &bull; TE IT | Cloud Computing Lab
+      </p>
+      <div class="footer-badges">
+        <span class="f-badge"><i class="bi bi-filetype-py me-1"></i>Python 3</span>
+        <span class="f-badge"><i class="bi bi-lightning me-1"></i>Flask</span>
+        <span class="f-badge"><i class="bi bi-cloud me-1"></i>PaaS</span>
+        <span class="f-badge"><i class="bi bi-currency-exchange me-1"></i>Live API</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====================================================
+       BOOTSTRAP 5 JS
+       ==================================================== -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- ====================================================
+       CUSTOM JAVASCRIPT
+       ==================================================== -->
+  <script>
+    // -------------------------------------------------------
+    // DOM Element References
+    // -------------------------------------------------------
+    const converterForm   = document.getElementById("converterForm");
+    const convertBtn      = document.getElementById("convertBtn");
+    const btnText         = document.getElementById("btnText");
+    const btnLoader       = document.getElementById("btnLoader");
+    const resultSection   = document.getElementById("resultSection");
+    const resultSuccess   = document.getElementById("resultSuccess");
+    const resultError     = document.getElementById("resultError");
+    const amountInput     = document.getElementById("amount");
+    const fromSelect      = document.getElementById("from_currency");
+    const toSelect        = document.getElementById("to_currency");
+    const swapBtn         = document.getElementById("swapBtn");
+
+    // -------------------------------------------------------
+    // Form Submit Handler — Currency Conversion
+    // -------------------------------------------------------
+    converterForm.addEventListener("submit", async function (e) {
+      e.preventDefault(); // Prevent default form reload
+
+      // --- Client-side Validation ---
+      const amount = amountInput.value.trim();
+      const from   = fromSelect.value;
+      const to     = toSelect.value;
+
+      // Clear previous errors
+      clearErrors();
+
+      let isValid = true;
+
+      if (!amount || isNaN(amount) || parseFloat(amount) <= 0) {
+        showFieldError("amountError", "Please enter a valid positive amount.");
+        amountInput.classList.add("input-error");
+        isValid = false;
+      }
+
+      if (!from) {
+        fromSelect.classList.add("input-error");
+        isValid = false;
+      }
+
+      if (!to) {
+        toSelect.classList.add("input-error");
+        isValid = false;
+      }
+
+      if (!isValid) return; // Stop if validation fails
+
+      // --- Show Loading State ---
+      setLoading(true);
+      hideResults();
+
+      // --- Build FormData for POST Request ---
+      const formData = new FormData(converterForm);
+
+      try {
+        // --- Fetch conversion result from Flask backend ---
+        const response = await fetch("/convert", {
+          method: "POST",
+          body: formData,
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          // --- Display successful conversion result ---
+          showSuccessResult(data);
+        } else {
+          // --- Display error message from backend ---
+          showErrorResult(data.error || "Conversion failed. Please try again.");
+        }
+      } catch (err) {
+        // --- Network/Connection error ---
+        showErrorResult(
+          "Unable to connect to the server. Please check your internet connection and try again."
+        );
+      } finally {
+        // --- Always reset loading state ---
+        setLoading(false);
+      }
+    });
+
+    // -------------------------------------------------------
+    // Display Successful Conversion Result
+    // -------------------------------------------------------
+    function showSuccessResult(data) {
+      // Set from amount label
+      document.getElementById("fromLabel").textContent =
+        `${data.from_currency} (${data.from_name})`;
+
+      // Format the from amount (original input)
+      const formattedFrom = parseFloat(amountInput.value).toLocaleString("en-IN", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+      document.getElementById("fromAmount").textContent =
+        `${getCurrencySymbol(data.from_currency)} ${formattedFrom}`;
+
+      // Set to amount label
+      document.getElementById("toLabel").textContent =
+        `${data.to_currency} (${data.to_name})`;
+
+      // Format the converted amount
+      const formattedTo = parseFloat(data.converted_amount).toLocaleString("en-IN", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+      document.getElementById("toAmount").textContent =
+        `${getCurrencySymbol(data.to_currency)} ${formattedTo}`;
+
+      // Exchange Rate line
+      document.getElementById("rateText").textContent =
+        `1 ${data.from_currency} = ${data.exchange_rate} ${data.to_currency}`;
+
+      // Timestamp
+      const now = new Date();
+      document.getElementById("resultTime").textContent =
+        `As of ${now.toLocaleTimeString()}`;
+
+      // Show success, hide error
+      resultSuccess.classList.remove("d-none");
+      resultError.classList.add("d-none");
+      resultSection.classList.remove("d-none");
+
+      // Animate result in
+      resultSection.classList.add("result-animate");
+    }
+
+    // -------------------------------------------------------
+    // Display Error Result
+    // -------------------------------------------------------
+    function showErrorResult(message) {
+      document.getElementById("errorMessage").textContent = message;
+      resultError.classList.remove("d-none");
+      resultSuccess.classList.add("d-none");
+      resultSection.classList.remove("d-none");
+      resultSection.classList.add("result-animate");
+    }
+
+    // -------------------------------------------------------
+    // Swap Currency Selectors
+    // -------------------------------------------------------
+    swapBtn.addEventListener("click", function () {
+      const fromVal = fromSelect.value;
+      const toVal   = toSelect.value;
+
+      // Swap values
+      fromSelect.value = toVal;
+      toSelect.value   = fromVal;
+
+      // Animate swap button
+      swapBtn.classList.add("swapping");
+      setTimeout(() => swapBtn.classList.remove("swapping"), 400);
+
+      // Auto re-submit if there is already a result shown
+      if (!resultSection.classList.contains("d-none")) {
+        converterForm.dispatchEvent(new Event("submit"));
+      }
+    });
+
+    // -------------------------------------------------------
+    // Quick Convert Buttons
+    // -------------------------------------------------------
+    document.querySelectorAll(".quick-btn").forEach((btn) => {
+      btn.addEventListener("click", function () {
+        const from = this.dataset.from;
+        const to   = this.dataset.to;
+
+        fromSelect.value = from;
+        toSelect.value   = to;
+
+        // Set default amount if empty
+        if (!amountInput.value) {
+          amountInput.value = "1";
+        }
+
+        // Smooth scroll to converter card
+        document.getElementById("converter-section").scrollIntoView({ behavior: "smooth" });
+
+        // Auto-submit
+        converterForm.dispatchEvent(new Event("submit"));
+      });
+    });
+
+    // -------------------------------------------------------
+    // Utility: Set Loading State on Button
+    // -------------------------------------------------------
+    function setLoading(isLoading) {
+      if (isLoading) {
+        convertBtn.disabled = true;
+        btnText.classList.add("d-none");
+        btnLoader.classList.remove("d-none");
+      } else {
+        convertBtn.disabled = false;
+        btnText.classList.remove("d-none");
+        btnLoader.classList.add("d-none");
+      }
+    }
+
+    // -------------------------------------------------------
+    // Utility: Hide Result Sections
+    // -------------------------------------------------------
+    function hideResults() {
+      resultSection.classList.add("d-none");
+      resultSection.classList.remove("result-animate");
+      resultSuccess.classList.add("d-none");
+      resultError.classList.add("d-none");
+    }
+
+    // -------------------------------------------------------
+    // Utility: Reset Form and Results
+    // -------------------------------------------------------
+    function resetForm() {
+      hideResults();
+      clearErrors();
+    }
+
+    // -------------------------------------------------------
+    // Utility: Show Field Error Message
+    // -------------------------------------------------------
+    function showFieldError(elementId, message) {
+      const el = document.getElementById(elementId);
+      if (el) {
+        el.textContent = message;
+        el.classList.add("show");
+      }
+    }
+
+    // -------------------------------------------------------
+    // Utility: Clear All Error States
+    // -------------------------------------------------------
+    function clearErrors() {
+      document.querySelectorAll(".invalid-feedback-custom").forEach((el) => {
+        el.textContent = "";
+        el.classList.remove("show");
+      });
+      document.querySelectorAll(".input-error").forEach((el) => {
+        el.classList.remove("input-error");
+      });
+    }
+
+    // -------------------------------------------------------
+    // Utility: Get Currency Symbol by Code
+    // -------------------------------------------------------
+    function getCurrencySymbol(code) {
+      const symbols = {
+        USD:"$", EUR:"€", GBP:"£", INR:"₹", JPY:"¥",
+        AUD:"A$", CAD:"C$", CHF:"Fr", CNY:"¥", SGD:"S$",
+        AED:"د.إ", SAR:"﷼", HKD:"HK$", KRW:"₩", MXN:"$",
+        BRL:"R$", ZAR:"R", NOK:"kr", SEK:"kr", NZD:"NZ$",
+        THB:"฿", MYR:"RM", IDR:"Rp", PKR:"₨", BDT:"৳",
+        RUB:"₽", TRY:"₺", EGP:"£"
+      };
+      return symbols[code] || code;
+    }
+
+    // -------------------------------------------------------
+    // Remove input-error class on user interaction
+    // -------------------------------------------------------
+    amountInput.addEventListener("input", function () {
+      this.classList.remove("input-error");
+      document.getElementById("amountError").classList.remove("show");
+    });
+
+    fromSelect.addEventListener("change", function () {
+      this.classList.remove("input-error");
+    });
+
+    toSelect.addEventListener("change", function () {
+      this.classList.remove("input-error");
+    });
+
+    // -------------------------------------------------------
+    // Navbar scroll effect
+    // -------------------------------------------------------
+    window.addEventListener("scroll", function () {
+      const nav = document.querySelector(".glass-nav");
+      if (window.scrollY > 50) {
+        nav.classList.add("scrolled");
+      } else {
+        nav.classList.remove("scrolled");
+      }
+    });
+  </script>
+
+</body>
+</html>

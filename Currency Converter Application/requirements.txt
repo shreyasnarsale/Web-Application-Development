@@ -1,0 +1,19 @@
+# ============================================================
+# requirements.txt — Python Dependencies
+# Currency Converter Application (PaaS Cloud Project)
+# ============================================================
+# Install all dependencies with:
+#   pip install -r requirements.txt
+# ============================================================
+
+# Flask — Python web framework for the backend
+Flask==3.0.3
+
+# Requests — HTTP library to call external currency API
+requests==2.31.0
+
+# Gunicorn — Production WSGI server (required by Heroku/Render)
+gunicorn==21.2.0
+
+# Werkzeug — WSGI utilities used internally by Flask
+Werkzeug==3.0.3

@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+{% block title %}Leaderboard{% endblock %}
+
+{% block content %}
+<section class="leaderboard-section py-5">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="text-center mb-5">
+      <h1 class="page-title">
+        <i class="bi bi-trophy-fill text-accent me-2"></i>Leaderboard
+      </h1>
+      <p class="text-muted">Top performers across all users — ranked by best percentage</p>
+    </div>
+
+    {% if board %}
+    <!-- Top 3 Podium -->
+    <div class="podium-wrap mb-5">
+      <div class="row justify-content-center align-items-end g-3">
+        <!-- 2nd Place -->
+        {% if board|length > 1 %}
+        <div class="col-4 col-md-3">
+          <div class="podium-card podium-2nd">
+            <div class="podium-avatar">
+              <i class="bi bi-person-circle"></i>
+            </div>
+            <div class="podium-rank">2</div>
+            <div class="podium-name">{{ board[1].username }}</div>
+            <div class="podium-pct">{{ board[1].best_pct | round(1) }}%</div>
+            <div class="podium-base" style="height:80px;"></div>
+          </div>
+        </div>
+        {% endif %}
+
+        <!-- 1st Place -->
+        <div class="col-4 col-md-3">
+          <div class="podium-card podium-1st">
+            <div class="podium-crown"><i class="bi bi-crown-fill"></i></div>
+            <div class="podium-avatar gold">
+              <i class="bi bi-person-circle"></i>
+            </div>
+            <div class="podium-rank">1</div>
+            <div class="podium-name">{{ board[0].username }}</div>
+            <div class="podium-pct">{{ board[0].best_pct | round(1) }}%</div>
+            <div class="podium-base" style="height:110px;"></div>
+          </div>
+        </div>
+
+        <!-- 3rd Place -->
+        {% if board|length > 2 %}
+        <div class="col-4 col-md-3">
+          <div class="podium-card podium-3rd">
+            <div class="podium-avatar bronze">
+              <i class="bi bi-person-circle"></i>
+            </div>
+            <div class="podium-rank">3</div>
+            <div class="podium-name">{{ board[2].username }}</div>
+            <div class="podium-pct">{{ board[2].best_pct | round(1) }}%</div>
+            <div class="podium-base" style="height:60px;"></div>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Full Table -->
+    <div class="glass-card p-0 overflow-hidden">
+      <div class="table-responsive">
+        <table class="table table-dark table-hover mb-0 leaderboard-table">
+          <thead>
+            <tr>
+              <th class="ps-4">Rank</th>
+              <th>Player</th>
+              <th>Best Score</th>
+              <th>Percentage</th>
+              <th>Attempts</th>
+              <th class="text-center">Badge</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in board %}
+            <tr class="{% if row.username == current_user %}highlight-row{% endif %}">
+              <td class="ps-4">
+                {% if row.rank == 1 %}
+                  <span class="rank-badge rank-gold"><i class="bi bi-trophy-fill"></i> 1</span>
+                {% elif row.rank == 2 %}
+                  <span class="rank-badge rank-silver"><i class="bi bi-award-fill"></i> 2</span>
+                {% elif row.rank == 3 %}
+                  <span class="rank-badge rank-bronze"><i class="bi bi-award-fill"></i> 3</span>
+                {% else %}
+                  <span class="text-muted">#{{ row.rank }}</span>
+                {% endif %}
+              </td>
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="lb-avatar">{{ row.username[0].upper() }}</div>
+                  <span class="fw-semibold">
+                    {{ row.username }}
+                    {% if row.username == current_user %}
+                      <span class="badge bg-accent ms-1 small">You</span>
+                    {% endif %}
+                  </span>
+                </div>
+              </td>
+              <td>
+                <span class="fw-bold">{{ row.best_score }}</span>
+                <span class="text-muted">/ {{ row.total }}</span>
+              </td>
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="progress flex-grow-1" style="height:6px;max-width:100px;">
+                    <div class="progress-bar
+                      {% if row.best_pct >= 80 %}bg-success
+                      {% elif row.best_pct >= 60 %}bg-warning
+                      {% else %}bg-danger{% endif %}"
+                      style="width:{{ row.best_pct }}%"></div>
+                  </div>
+                  <span class="fw-semibold">{{ row.best_pct | round(1) }}%</span>
+                </div>
+              </td>
+              <td>{{ row.attempts }}</td>
+              <td class="text-center">
+                {% if row.best_pct >= 80 %}
+                  <span class="badge bg-success">🏆 Expert</span>
+                {% elif row.best_pct >= 60 %}
+                  <span class="badge bg-warning text-dark">⭐ Proficient</span>
+                {% else %}
+                  <span class="badge bg-secondary">🌱 Learner</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    {% else %}
+    <!-- Empty State -->
+    <div class="text-center py-5">
+      <i class="bi bi-trophy fs-1 text-muted d-block mb-3"></i>
+      <h4 class="text-muted">No results yet</h4>
+      <p class="text-muted">Be the first to complete the quiz!</p>
+      <a href="{{ url_for('quiz') }}" class="btn btn-accent mt-2">
+        <i class="bi bi-play-fill me-2"></i>Take the Quiz
+      </a>
+    </div>
+    {% endif %}
+
+    <div class="text-center mt-4">
+      <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary px-4">
+        <i class="bi bi-arrow-left me-2"></i>Back to Dashboard
+      </a>
+      <a href="{{ url_for('quiz') }}" class="btn btn-accent px-4 ms-2">
+        <i class="bi bi-arrow-clockwise me-2"></i>Retake Quiz
+      </a>
+    </div>
+
+  </div>
+</section>
+{% endblock %}
